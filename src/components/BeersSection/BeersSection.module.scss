@@ -71,8 +71,8 @@
 }
 
 .card {
-  flex: 0 0 clamp(235px, 65vw, 275px);
-  width: clamp(235px, 65vw, 275px);
+  flex: 0 0 clamp(210px, 59vw, 275px);
+  width: clamp(235px, 59vw, 275px);
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
