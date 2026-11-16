@@ -39,10 +39,19 @@
   cursor: grab;
   touch-action: pan-y;
   will-change: transform, opacity, filter;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 
   &:active {
     cursor: grabbing;
   }
+}
+
+.parallaxWrapper {
+  width: 100%;
+  will-change: transform, opacity;
 }
 
 .sliderTrack {
@@ -52,7 +61,6 @@
   will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
-  perspective: 1000px;
 
   @include responsive(md) {
     gap: 20px;
@@ -75,6 +83,7 @@
   background-color: #121214;
   transform: translateZ(0);
   backface-visibility: hidden;
+  contain: layout paint;
 
   @include mobile-landscape {
     height: clamp(190px, 56vh, 220px);

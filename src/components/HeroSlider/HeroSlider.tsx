@@ -62,6 +62,7 @@ export function HeroSlider({
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Slider track refs
+  const parallaxRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const singleSetRef = useRef<HTMLDivElement>(null);
 
@@ -90,11 +91,40 @@ export function HeroSlider({
       let lastX = 0;
       let lastTime = 0;
       let dragVelocity = 0;
+      let isVisible = true;
 
-      const getSetWidth = () => singleSet.offsetWidth || 2000;
+      // GSAP quickSetter for ultra-high-performance direct transform manipulation
+      const setX = gsap.quickSetter(track, 'x', 'px');
+
+      // Cache setWidth and measure only on mount & resize (eliminates layout thrashing in RAF)
+      let setWidth = singleSet.offsetWidth || 2000;
+      const updateSetWidth = () => {
+        if (singleSet) {
+          const measured = singleSet.offsetWidth;
+          if (measured > 0) {
+            setWidth = measured;
+          }
+        }
+      };
+      updateSetWidth();
+
+      const resizeObserver = new ResizeObserver(() => {
+        updateSetWidth();
+      });
+      resizeObserver.observe(singleSet);
+
+      // Pause ticker updates when slider is out of viewport to free 100% CPU/GPU
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+        },
+        { rootMargin: '150px 0px' }
+      );
+      visibilityObserver.observe(container);
 
       const updateTicker = (_time: number, deltaTime: number) => {
-        const setWidth = getSetWidth();
+        if (!isVisible) return;
+
         const deltaRatio = Math.min(2.5, Math.max(0.2, deltaTime / 16.667));
 
         if (!isDragging) {
@@ -113,7 +143,7 @@ export function HeroSlider({
           currentX -= setWidth;
         }
 
-        track.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
+        setX(currentX);
       };
 
       gsap.ticker.add(updateTicker);
@@ -159,6 +189,8 @@ export function HeroSlider({
 
       return () => {
         gsap.ticker.remove(updateTicker);
+        resizeObserver.disconnect();
+        visibilityObserver.disconnect();
         container.removeEventListener('pointerdown', onPointerDown);
         container.removeEventListener('pointermove', onPointerMove);
         container.removeEventListener('pointerup', onPointerUp);
@@ -195,22 +227,25 @@ export function HeroSlider({
         delay: 0.1,
       });
 
-      // Images scale-up + blur reveal
+      // Images scale-up reveal with blur and Safari (WebKit) support
       tl.fromTo(
         slider,
         {
           opacity: 0,
-          scale: 0.93,
-          y: 35,
+          scale: 0.94,
+          y: 30,
           filter: 'blur(10px)',
+          webkitFilter: 'blur(10px)',
         },
         {
           opacity: 1,
           scale: 1,
           y: 0,
           filter: 'blur(0px)',
-          duration: 1.3,
+          webkitFilter: 'blur(0px)',
+          duration: 1.2,
           ease: 'power3.out',
+          clearProps: 'filter,webkitFilter',
         }
       );
 
@@ -233,10 +268,10 @@ export function HeroSlider({
         '-=0.9'
       );
 
-      // Parallax on track inside slider
-      const track = trackRef.current;
-      if (track) {
-        gsap.to(track, {
+      // Parallax isolated on parallax wrapper (prevents transform conflict with track loop)
+      const parallax = parallaxRef.current;
+      if (parallax) {
+        gsap.to(parallax, {
           scrollTrigger: {
             trigger: containerRef.current,
             start: 'top top',
@@ -264,68 +299,71 @@ export function HeroSlider({
   return (
     <section className={styles.heroSection} aria-label="Hero showcase">
       <div className={styles.sliderContainer} ref={containerRef}>
-        {/* Continuous Track for All Viewports */}
-        <div className={styles.sliderTrack} ref={trackRef}>
-          {/* Set 1 */}
-          <div
-            className={styles.trackGroup}
-            ref={singleSetRef}
-            style={{ gap: 'inherit' }}
-          >
-            {SLIDES.map((slide) => (
-              <div
-                key={`set1-${slide.id}`}
-                className={styles.slideItem}
-                style={{ aspectRatio: slide.aspectRatio }}
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  sizes="(max-width: 768px) 85vw, (max-width: 1200px) 40vw, 35vw"
-                  priority={slide.id <= 2}
-                  draggable={false}
-                />
-              </div>
-            ))}
-          </div>
+        {/* Parallax wrapper isolates vertical scroll parallax from horizontal loop track */}
+        <div className={styles.parallaxWrapper} ref={parallaxRef}>
+          {/* Continuous Track for All Viewports */}
+          <div className={styles.sliderTrack} ref={trackRef}>
+            {/* Set 1 */}
+            <div
+              className={styles.trackGroup}
+              ref={singleSetRef}
+              style={{ gap: 'inherit' }}
+            >
+              {SLIDES.map((slide) => (
+                <div
+                  key={`set1-${slide.id}`}
+                  className={styles.slideItem}
+                  style={{ aspectRatio: slide.aspectRatio }}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    sizes="(max-width: 768px) 85vw, (max-width: 1200px) 40vw, 35vw"
+                    priority={slide.id <= 2}
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
 
-          {/* Set 2 */}
-          <div className={styles.trackGroup} style={{ gap: 'inherit' }}>
-            {SLIDES.map((slide) => (
-              <div
-                key={`set2-${slide.id}`}
-                className={styles.slideItem}
-                style={{ aspectRatio: slide.aspectRatio }}
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  sizes="(max-width: 768px) 85vw, (max-width: 1200px) 40vw, 35vw"
-                  draggable={false}
-                />
-              </div>
-            ))}
-          </div>
+            {/* Set 2 */}
+            <div className={styles.trackGroup} style={{ gap: 'inherit' }}>
+              {SLIDES.map((slide) => (
+                <div
+                  key={`set2-${slide.id}`}
+                  className={styles.slideItem}
+                  style={{ aspectRatio: slide.aspectRatio }}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    sizes="(max-width: 768px) 85vw, (max-width: 1200px) 40vw, 35vw"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
 
-          {/* Set 3 */}
-          <div className={styles.trackGroup} style={{ gap: 'inherit' }}>
-            {SLIDES.map((slide) => (
-              <div
-                key={`set3-${slide.id}`}
-                className={styles.slideItem}
-                style={{ aspectRatio: slide.aspectRatio }}
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  sizes="(max-width: 768px) 85vw, (max-width: 1200px) 40vw, 35vw"
-                  draggable={false}
-                />
-              </div>
-            ))}
+            {/* Set 3 */}
+            <div className={styles.trackGroup} style={{ gap: 'inherit' }}>
+              {SLIDES.map((slide) => (
+                <div
+                  key={`set3-${slide.id}`}
+                  className={styles.slideItem}
+                  style={{ aspectRatio: slide.aspectRatio }}
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    sizes="(max-width: 768px) 85vw, (max-width: 1200px) 40vw, 35vw"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
