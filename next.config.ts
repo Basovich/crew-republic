@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
+    agentUpgrade: "security",
   },
 };
 
