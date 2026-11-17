@@ -108,7 +108,26 @@ export function BeerExperience({
     }
 
     if (id === 'shop') {
-      if (lenis) {
+      const shopBtn = shopButtonRef.current;
+      if (shopBtn) {
+        const GAP = 20;
+        const stageH =
+          stickyStageRef.current?.offsetHeight || window.innerHeight;
+        const canH = bottleViewportRef.current?.offsetHeight || 400;
+        const canBottomCentered = (stageH + canH) / 2;
+        const btnRect = shopBtn.getBoundingClientRect();
+        const currentScrollY = window.scrollY || window.pageYOffset;
+        const btnDocTop = currentScrollY + btnRect.top;
+        const shopTargetScrollY = Math.round(
+          btnDocTop - (canBottomCentered + GAP)
+        );
+
+        if (lenis) {
+          lenis.scrollTo(shopTargetScrollY, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: shopTargetScrollY, behavior: 'smooth' });
+        }
+      } else if (lenis) {
         lenis.scrollTo(el, { offset: 0, duration: 1.2 });
       } else {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -134,23 +153,22 @@ export function BeerExperience({
       focalEl = el.querySelector(`.${styles.awardsGrid}`);
     }
 
-    // Calculate the actual visual center of the can in the viewport:
+    // Calculate the actual visual center of the can in the viewport when sticky:
     // The can within the Lottie asset frame (500x833) spans from y=159 to y=779,
     // placing its visual center at (159 + 779) / (2 * 833) ≈ 0.563 of the bottle viewport.
-    const bottle = bottleViewportRef.current;
-    const bottleRect = bottle ? bottle.getBoundingClientRect() : null;
-    const canVisualCenterY = bottleRect
-      ? Math.round(
-          bottleRect.top + bottleRect.height * ((159 + 779) / (2 * 833))
-        )
-      : Math.round(window.innerHeight / 2);
+    // Using stickyStage & bottleViewport layout heights ensures the calculation remains
+    // accurate even when scrolled to the bottom (where the sticky stage has unstuck).
+    const stageH = stickyStageRef.current?.offsetHeight || window.innerHeight;
+    const canH = bottleViewportRef.current?.offsetHeight || 400;
+    const stickyBottleTop = (stageH - canH) / 2;
+    const canVisualCenterY = Math.round(
+      stickyBottleTop + canH * ((159 + 779) / (2 * 833))
+    );
 
     const targetNode =
       focalEl || el.querySelector(`.${styles.contentContainer}`) || el;
     const rect = targetNode.getBoundingClientRect();
-    const currentScrollY = lenis
-      ? lenis.scroll
-      : window.scrollY || window.pageYOffset;
+    const currentScrollY = window.scrollY || window.pageYOffset;
     const focalCenter = currentScrollY + rect.top + rect.height / 2;
     const targetScrollY = Math.round(focalCenter - canVisualCenterY);
 
