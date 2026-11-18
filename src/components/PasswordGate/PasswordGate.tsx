@@ -1,10 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useTransition } from 'react';
 import Image from 'next/image';
 import { Heading } from '@/components/Heading';
 import { Button } from '@/components/Button/Button';
-import { PASSWORD_GATE_CONFIG, checkPassword } from '@/lib/auth/passwordGate';
+import {
+  checkPasswordGateStatusAction,
+  verifyPasswordGateAction,
+} from '@/lib/auth/passwordActions';
 import styles from './PasswordGate.module.scss';
 
 interface PasswordGateProps {
@@ -15,37 +18,48 @@ export function PasswordGate({ children }: PasswordGateProps) {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [passwordInput, setPasswordInput] = useState('');
   const [hasError, setHasError] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    // Check if the cookie already exists and is valid
-    const match = document.cookie
-      .split('; ')
-      .find((row) => row.startsWith(`${PASSWORD_GATE_CONFIG.COOKIE_NAME}=`));
+    let isMounted = true;
 
-    const token = match ? match.split('=')[1] : null;
-    const isAuthed = token === PASSWORD_GATE_CONFIG.TOKEN_VALUE;
+    checkPasswordGateStatusAction()
+      .then(({ isAuthenticated: authed }) => {
+        if (isMounted) {
+          setIsAuthenticated(authed);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setIsAuthenticated(false);
+        }
+      });
 
-    queueMicrotask(() => {
-      setIsAuthenticated(isAuthed);
-    });
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isPending) return;
 
-    if (checkPassword(passwordInput)) {
-      // Set secure cookie for 30 days
-      const maxAge = PASSWORD_GATE_CONFIG.MAX_AGE_DAYS * 24 * 60 * 60;
-      document.cookie = `${PASSWORD_GATE_CONFIG.COOKIE_NAME}=${PASSWORD_GATE_CONFIG.TOKEN_VALUE}; path=/; max-age=${maxAge}; SameSite=Lax`;
-
-      setHasError(false);
-      setIsAuthenticated(true);
-    } else {
-      setHasError(true);
-    }
+    startTransition(async () => {
+      try {
+        const { success } = await verifyPasswordGateAction(passwordInput);
+        if (success) {
+          setHasError(false);
+          setIsAuthenticated(true);
+        } else {
+          setHasError(true);
+        }
+      } catch {
+        setHasError(true);
+      }
+    });
   };
 
-  // Prevent flash of content or gate while checking cookie
+  // Prevent flash of content or gate while checking server-side httpOnly cookie
   if (isAuthenticated === null) {
     return (
       <div
@@ -66,7 +80,12 @@ export function PasswordGate({ children }: PasswordGateProps) {
 
   // Otherwise, lock everything and render the PasswordGate
   return (
-    <div className={styles.gateContainer} role="dialog" aria-modal="true" aria-label="Protected Access">
+    <div
+      className={styles.gateContainer}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Protected Access"
+    >
       <div className={styles.card}>
         <div className={styles.logoWrapper}>
           <Image
@@ -93,6 +112,7 @@ export function PasswordGate({ children }: PasswordGateProps) {
               type="password"
               placeholder="Enter access password"
               value={passwordInput}
+              disabled={isPending}
               onChange={(e) => {
                 setPasswordInput(e.target.value);
                 if (hasError) setHasError(false);
@@ -112,6 +132,7 @@ export function PasswordGate({ children }: PasswordGateProps) {
             type="submit"
             variant="primary"
             size="lg"
+            disabled={isPending}
             className={styles.submitButton}
           >
             ENTER
@@ -121,4 +142,3 @@ export function PasswordGate({ children }: PasswordGateProps) {
     </div>
   );
 }
-

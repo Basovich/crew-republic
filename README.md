@@ -1,34 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CREW Republic — Website (Next.js 16)
 
-## Getting Started
+Official brand website for **CREW Republic Brewery** built with **Next.js 16 (App Router)**, **TypeScript**, **SCSS Modules**, **next-intl** (`en` / `de`), **GSAP**, **Lenis**, and **Lottie**.
 
-First, run the development server:
+---
+
+## 1. System Requirements
+
+- **Node.js**: `>= 20.x LTS` (recommended: `20.x` or `22.x LTS`)
+- **Package Manager**: `npm >= 10.x`
+
+---
+
+## 2. Build Architecture & Server Runtime
+
+This application is built and deployed as a **Next.js Node.js Server (`next build` + `next start`)**, not a purely static HTML export (`output: 'export'`). Running the Node.js server runtime is required for:
+
+1. **Internationalization Proxy (`src/proxy.ts`)**: Handles locale negotiation and clean URL routing via `next-intl` (`localePrefix: 'as-needed'` — English served at `/`, German served at `/de`).
+2. **Server-Side Password Protection (`PasswordGate`)**:
+   - When `SITE_PASSWORD` is configured in the server environment, password verification runs **exclusively on the server** via Next.js Server Actions (`src/lib/auth/passwordActions.ts`) and `src/proxy.ts`.
+   - Neither the password nor the expected token is ever bundled into client-side JavaScript.
+   - Upon successful authentication, the server issues an **`httpOnly`**, `SameSite=Lax` cookie (`crew_access_token`) containing a cryptographic **HMAC-SHA256** signature derived from `SITE_PASSWORD` and `SITE_PASSWORD_SECRET`. Manually forged cookies are rejected and stripped by `src/proxy.ts`.
+   - If `SITE_PASSWORD` is left empty or omitted (`isPasswordGateEnabled() === false`), the `<PasswordGate>` component is **not mounted or rendered at all** in the Server Component tree (`src/app/[locale]/layout.tsx`), delivering pure SSR HTML with zero overlay or client-side auth requests.
+3. **On-the-fly Image Optimization (`next/image`)**: Automatic WebP/AVIF resizing and caching.
+
+---
+
+## 3. Environment Variables
+
+Copy `.env.example` to `.env.local` (for development) or configure the variables in your deployment environment / `.env.production`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Required | Default | Description |
+| :--- | :---: | :--- | :--- |
+| `NEXT_PUBLIC_SITE_URL` | **Yes** | `https://crewrepublic.de` | Public canonical base URL (without trailing slash). Used to generate SEO metadata, `canonical` links, `hreflang` alternates (`en` / `de`), and OpenGraph tags. Set to the staging domain on staging (e.g. `https://staging.crewrepublic.de`) and production domain on live (`https://crewrepublic.de`). |
+| `NEXT_PUBLIC_ENABLE_ETRACKER` | No | `false` | Controls whether the **etracker 6.0** analytics script (`_etLoader`, `data-block-cookies="true"`) is injected into `<head>` in `src/app/[locale]/layout.tsx`. Always disabled during local development (`NODE_ENV !== 'production'`). Set to `false` on staging (unless testing analytics) and `true` on production. |
+| `NEXT_PUBLIC_ETRACKER_CODE` | No | `1BEBdV` | etracker account secure code (`data-secure-code`) used when `NEXT_PUBLIC_ENABLE_ETRACKER=true`. |
+| `SITE_PASSWORD` | No | *(empty — disabled)* | Server-only password for staging/pre-launch protection. If set, the site requires this password before rendering content. When left empty or unset, `<PasswordGate>` is completely bypassed on the server in `layout.tsx` and not added to the DOM. |
+| `SITE_PASSWORD_SECRET` | No | *(derived from `SITE_PASSWORD`)* | Optional server-only cryptographic secret key used to sign the `httpOnly` HMAC-SHA256 access cookie (`crew_access_token`). Recommended when `SITE_PASSWORD` is enabled (e.g. a 32-byte random hex string). |
+| `NODE_ENV` | **Yes** | `production` | Must be set to `production` when building and running on staging/production servers. |
+| `PORT` | No | `3000` | Internal TCP port on which `next start` listens. |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-## Learn More
+## 4. Generating the Production Build & Starting the Server
 
-To learn more about Next.js, take a look at the following resources:
+### Step 1: Install dependencies
+Use `npm ci` to perform a clean, deterministic installation from `package-lock.json`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm ci
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Step 2: Generate the production build
+Note: `NEXT_PUBLIC_SITE_URL` is inlined into static metadata during build time and should be present in the environment (or `.env.production`) when running `npm run build`:
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This compiles TypeScript, bundles client/server modules with Turbopack, and pre-renders localized routes into `.next/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Step 3: Start the production Node.js server
+```bash
+npm run start
+# Or specify a custom port:
+PORT=3000 npm run start
+```
+
+For process management in production/staging environments, run `npm run start` under **systemd**, **PM2**, or a **Docker** container.
+
+### Local Development
+```bash
+npm run dev
+```
+Opens the development server at [http://localhost:3000](http://localhost:3000).
+
+### Code Quality & Linting
+```bash
+npm run lint
+npx tsc --noEmit
+```
+
+---
+
+## 5. Docker (Production & Local Development)
+
+The repository includes a multi-stage `Dockerfile` (using Next.js `output: "standalone"`), `.dockerignore`, `docker-compose.yml` (for Production/Staging), and `docker-compose.dev.yml` (for Local Development with Hot Reload).
+
+### Production / Staging with Docker Compose
+```bash
+docker compose up -d --build
+```
+This builds the minimal `runner` stage (`node:20-alpine`, non-root user `nextjs`) and starts the standalone server at `http://localhost:3000`.
+
+### Local Development with Docker Compose (Hot Reload)
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+This runs the `dev` stage (`npm run dev`) with volume mounts for instant hot reloading at `http://localhost:3000`.
+
+---
+
+## 6. Web Server Configuration Requirements (Nginx Reverse Proxy)
+
+In a standard staging or production setup, place **Nginx** (or Apache / Traefik / Caddy) as a reverse proxy in front of the Next.js Node.js server (`127.0.0.1:3000`).
+
+### Key Web Server Requirements:
+1. **Reverse Proxy & Forwarded Headers**: Forward `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto` so `src/proxy.ts` (`next-intl`) and Server Actions resolve the correct domain, protocol, and locale redirects.
+2. **Immutable Static Assets (`/_next/static/`)**: Files under `/_next/static/` use content hashes in their filenames and should be cached with `Cache-Control: public, max-age=31536000, immutable`.
+3. **Gzip / Brotli Compression**: Enable compression for `application/json` (crucial for Lottie animation JSON files under `/images/*/animations/*.json`), `text/css`, `application/javascript`, `image/svg+xml`, and `font/woff2`.
+4. **CI/CD Pipeline (`.gitlab-ci.yml`)**: This is a pure Node.js / TypeScript project. The included `.gitlab-ci.yml` replaces legacy PHP checks (`php_codesniffer`, `php-lint`) with Node.js 20 jobs (`code_quality:eslint`, `code_quality:typecheck`, and `build:production`).
+
+### Example Nginx Configuration:
+
+```nginx
+server {
+    listen 80;
+    server_name crewrepublic.de www.crewrepublic.de;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name crewrepublic.de www.crewrepublic.de;
+
+    # SSL certificates (e.g. Let's Encrypt)
+    # ssl_certificate     /etc/letsencrypt/live/crewrepublic.de/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/crewrepublic.de/privkey.pem;
+
+    # Enable Gzip compression (important for Lottie JSON payloads & JS bundles)
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_types
+        text/plain
+        text/css
+        text/xml
+        application/json
+        application/javascript
+        application/xml+rss
+        image/svg+xml
+        font/woff2;
+
+    # Long-term immutable cache for hashed Next.js build assets
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # Public static assets (images, fonts, Lottie JSON animations)
+    location /images/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=86400, stale-while-revalidate=604800";
+    }
+
+    # Main Next.js application & i18n proxy
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```

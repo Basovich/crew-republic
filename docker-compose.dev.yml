@@ -1,0 +1,23 @@
+services:
+  web-dev:
+    container_name: crew-republic-dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_ENABLE_ETRACKER=false
+      - NEXT_PUBLIC_ETRACKER_CODE=${NEXT_PUBLIC_ETRACKER_CODE:-1BEBdV}
+      - SITE_PASSWORD=${SITE_PASSWORD:-}
+      - SITE_PASSWORD_SECRET=${SITE_PASSWORD_SECRET:-}
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
+

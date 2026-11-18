@@ -7,6 +7,7 @@ import { drukHeavy, drukTextHeavy } from "@/fonts/fonts";
 import { Footer } from "@/components/Footer/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { PasswordGate } from "@/components/PasswordGate";
+import { isPasswordGateEnabled } from "@/lib/auth/passwordGate";
 import { AgeGate } from "@/components/AgeGate";
 import { DrunkenSailorPreloader } from "@/components/DrunkenSailor/DrunkenSailorPreloader";
 import { JackpotPreloader } from "@/components/Jackpot/JackpotPreloader";
@@ -55,21 +56,52 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const gateEnabled = isPasswordGateEnabled();
+
+  const isProd = process.env.NODE_ENV === "production";
+  const enableEtracker =
+    isProd &&
+    (process.env.NEXT_PUBLIC_ENABLE_ETRACKER === "true" ||
+      process.env.NEXT_PUBLIC_ENABLE_ETRACKER === "1");
+  const etrackerCode = process.env.NEXT_PUBLIC_ETRACKER_CODE || "1BEBdV";
+
+  const appContent = (
+    <SmoothScrollProvider>
+      <AgeGate />
+      <DrunkenSailorPreloader />
+      <JackpotPreloader />
+      <FiresidePreloader />
+      {children}
+      <Footer />
+    </SmoothScrollProvider>
+  );
 
   return (
     <html lang={locale} className={`${drukHeavy.variable} ${drukTextHeavy.variable}`}>
+      <head>
+        {enableEtracker && (
+          <>
+            <script
+              type="text/javascript"
+              dangerouslySetInnerHTML={{
+                __html: '// var et_pagename = "";\n// var et_areas = "";',
+              }}
+            />
+            <script
+              id="_etLoader"
+              type="text/javascript"
+              charSet="UTF-8"
+              data-block-cookies="true"
+              data-secure-code={etrackerCode}
+              src="//code.etracker.com/code/e.js"
+              async
+            />
+          </>
+        )}
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <PasswordGate>
-            <SmoothScrollProvider>
-              <AgeGate />
-              <DrunkenSailorPreloader />
-              <JackpotPreloader />
-              <FiresidePreloader />
-              {children}
-              <Footer />
-            </SmoothScrollProvider>
-          </PasswordGate>
+          {gateEnabled ? <PasswordGate>{appContent}</PasswordGate> : appContent}
         </NextIntlClientProvider>
       </body>
     </html>

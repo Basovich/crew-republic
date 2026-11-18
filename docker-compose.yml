@@ -1,0 +1,23 @@
+services:
+  web:
+    container_name: crew-republic-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://crewrepublic.de}
+        NEXT_PUBLIC_ENABLE_ETRACKER: ${NEXT_PUBLIC_ENABLE_ETRACKER:-false}
+        NEXT_PUBLIC_ETRACKER_CODE: ${NEXT_PUBLIC_ETRACKER_CODE:-1BEBdV}
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://crewrepublic.de}
+      - NEXT_PUBLIC_ENABLE_ETRACKER=${NEXT_PUBLIC_ENABLE_ETRACKER:-false}
+      - NEXT_PUBLIC_ETRACKER_CODE=${NEXT_PUBLIC_ETRACKER_CODE:-1BEBdV}
+      - SITE_PASSWORD=${SITE_PASSWORD:-}
+      - SITE_PASSWORD_SECRET=${SITE_PASSWORD_SECRET:-}
+    restart: unless-stopped
+
