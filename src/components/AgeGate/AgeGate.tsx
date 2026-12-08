@@ -11,7 +11,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname, useRouter } from '@/i18n/routing';
 import { Heading } from '@/components/Heading';
 import { Button } from '@/components/Button/Button';
 import {
@@ -39,6 +39,7 @@ function getServerSnapshot(): VerificationSnapshot {
 export function AgeGate() {
   const t = useTranslations('AgeGate');
   const pathname = usePathname();
+  const router = useRouter();
   const overlayRef = useRef<HTMLDivElement>(null);
   const [isClosing, setIsClosing] = useState(false);
 
@@ -161,8 +162,8 @@ export function AgeGate() {
   }, [isClosing]);
 
   const handleDecline = useCallback(() => {
-    window.location.assign(AGE_GATE_CONFIG.UNDERAGE_REDIRECT_URL);
-  }, []);
+    router.push(AGE_GATE_CONFIG.UNDERAGE_REDIRECT_URL);
+  }, [router]);
 
   if (!isOpen) {
     return null;

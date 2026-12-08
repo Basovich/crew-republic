@@ -42,8 +42,8 @@
   },
   "Pages": {
     "home": {
-      "title": "CREW Republic | Because Good Company Deserves Better Beer",
-      "description": "Unabhängige Craft-Beer-Brauerei aus München. Entdecke Drunken Sailor IPA, Jackpot Hazy IPA, Fireside Red Ale und unsere Brauerei-Geschichte."
+      "title": "CREW Republic | Craft Beer mit Haltung aus Bayern",
+      "description": "Entdecke CREW Republic: ausgezeichnetes Craft Beer aus Bayern. Lerne unsere Story, Biere und die Crewmunity kennen und stöbere direkt im Shop."
     },
     "brandStory": {
       "title": "Wir sind CREW",
@@ -169,7 +169,7 @@
       },
       "shop": {
         "heading": "Bring es jetzt an deinen Zapfhahn!",
-        "button": "Kontaktiere uns für eine Zusammenarbeit",
+        "button": "Kontaktiere uns zum Kollaborieren",
         "url": "https://www.crew-republic-shop.de/"
       }
     },

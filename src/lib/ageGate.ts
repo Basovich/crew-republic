@@ -2,7 +2,7 @@ export const AGE_GATE_CONFIG = {
   COOKIE_NAME: 'crew_age_verified',
   VERIFIED_VALUE: 'true',
   MAX_AGE_DAYS: 30,
-  UNDERAGE_REDIRECT_URL: 'https://www.massvoll-geniessen.de/',
+  UNDERAGE_REDIRECT_URL: '/privacy-policy',
 } as const;
 
 const AGE_GATE_CHANGE_EVENT = 'crew:age-gate-change';

@@ -31,9 +31,13 @@
 .h2 {
   font-family: $font-druk;
   font-weight: 900;
-  font-size: 48px;
+  font-size: 42px;
   line-height: 0.92;
   letter-spacing: 0.02em;
+
+  @include responsive(xsm) {
+    font-size: 48px;
+  }
 
   @include responsive(md) {
     font-size: 64px;
