@@ -14,8 +14,6 @@ export function FiresidePreloader() {
 
     // Start preloading after 1.5 seconds so main page render/hydration is completely finished
     const timer = setTimeout(() => {
-      console.log('[FiresidePreloader] 🚀 Starting background preloading of initial 10 frames...');
-
       // 1. Preload Lottie JSON definition
       fetch('/images/fireside/animations/Fireside-glas.json').catch(() => {});
 
@@ -25,16 +23,9 @@ export function FiresidePreloader() {
         (_, i) => `/images/fireside/animations/images/image_${99 - i}.webp`
       );
 
-      let loadedCount = 0;
       frames.forEach((src) => {
         const img = new Image();
         img.src = src;
-        img.onload = () => {
-          loadedCount++;
-          if (loadedCount === frames.length) {
-            console.log('[FiresidePreloader] ✅ All 10 initial frames (image_99..image_90) preloaded and cached!');
-          }
-        };
         if (img.decode) {
           img.decode().catch(() => {});
         }

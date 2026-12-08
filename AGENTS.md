@@ -109,3 +109,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **`docker-compose.dev.yml`**: конфігурація для локальної розробки з Hot Reload (`target: dev`).
 - **`.gitlab-ci.yml`**: пайплайн GitLab CI (`code_quality:eslint`, `code_quality:typecheck`, `build:production`).
 
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

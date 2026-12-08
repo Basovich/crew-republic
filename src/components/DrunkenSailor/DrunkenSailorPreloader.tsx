@@ -14,8 +14,6 @@ export function DrunkenSailorPreloader() {
 
     // Start preloading after 1 second so main page render/hydration is completely finished
     const timer = setTimeout(() => {
-      console.log('[DrunkenSailorPreloader] 🚀 Starting background preloading of initial 10 frames...');
-
       // 1. Preload Lottie JSON definition (35 KB)
       fetch('/images/drunken-sailor/animations/DS_High_Angel_30.json').catch(() => {});
 
@@ -25,16 +23,9 @@ export function DrunkenSailorPreloader() {
         (_, i) => `/images/drunken-sailor/animations/images/image_${89 - i}.webp`
       );
 
-      let loadedCount = 0;
       frames.forEach((src) => {
         const img = new Image();
         img.src = src;
-        img.onload = () => {
-          loadedCount++;
-          if (loadedCount === frames.length) {
-            console.log('[DrunkenSailorPreloader] ✅ All 10 initial frames (image_89..image_80) preloaded and cached!');
-          }
-        };
         if (img.decode) {
           img.decode().catch(() => {});
         }

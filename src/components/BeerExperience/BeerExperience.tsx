@@ -205,7 +205,6 @@ export function BeerExperience({
       if (!lottieContainerRef.current) return;
 
       const startTime = Date.now();
-      console.log(`[BeerExperience ${config.slug}] 🚀 initLottie started`);
 
       // Clean up previous container content
       lottieContainerRef.current.innerHTML = '';
