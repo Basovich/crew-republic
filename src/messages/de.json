@@ -1,15 +1,21 @@
 {
   "Hero": {
     "line1": "BECAUSE GOOD COMPANY",
-    "line2": "DESERVES BETTER BEER."
+    "line2": "DESERVES BETTER BEER.",
+    "ariaLabel": "Hero-Galerie"
   },
   "Common": {
     "menu": "Menü",
-    "shop": "SHOP"
+    "shop": "SHOP",
+    "shopAriaLabel": "CREW Republic Shop",
+    "aiBadge": "KI-generiertes Bild",
+    "heroBannerAriaLabel": "Seiten-Hero"
   },
   "Navigation": {
     "menu": "Menü",
     "home": "STARTSEITE",
+    "homeAriaLabel": "CREW Republic Startseite",
+    "mainNavigation": "Hauptnavigation",
     "brandStory": "WIR SIND CREW",
     "drunkenSailor": "DRUNKEN SAILOR",
     "jackpot": "JACKPOT",
@@ -18,6 +24,9 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "switchLanguage": "Sprache wechseln",
+    "languageSelection": "Sprachauswahl",
+    "switchToEnglish": "Zu Englisch wechseln",
+    "switchToGerman": "Zu Deutsch wechseln",
     "sideIndicator": {
       "ahoy": "AHOI",
       "howdy": "HOWDY",
@@ -32,6 +41,10 @@
     }
   },
   "Pages": {
+    "home": {
+      "title": "CREW Republic | Because Good Company Deserves Better Beer",
+      "description": "Unabhängige Craft-Beer-Brauerei aus München. Entdecke Drunken Sailor IPA, Jackpot Hazy IPA, Fireside Red Ale und unsere Brauerei-Geschichte."
+    },
     "brandStory": {
       "title": "Wir sind CREW",
       "heading": "WIR SIND CREW",
@@ -76,7 +89,7 @@
       "shop": {
         "heading": "Hol dir jetzt dein Drunken Sailor!",
         "button": "Drunken Sailor kaufen",
-        "url": "https://crewrepublic.de/shop"
+        "url": "https://www.crew-republic-shop.de/CREW-Republic-Drunken-Sailor-India-Pale-Ale"
       }
     },
     "jackpot": {
@@ -118,7 +131,7 @@
       "shop": {
         "heading": "Hol dir jetzt dein Jackpot!",
         "button": "Jackpot kaufen",
-        "url": "https://crewrepublic.de/shop"
+        "url": "https://www.crew-republic-shop.de/CREW-Republic-Jackpot-Hazy-IPA/"
       }
     },
     "fireside": {
@@ -157,7 +170,7 @@
       "shop": {
         "heading": "Bring es jetzt an deinen Zapfhahn!",
         "button": "Kontaktiere uns für eine Zusammenarbeit",
-        "url": "/contact"
+        "url": "https://www.crew-republic-shop.de/"
       }
     },
     "contact": {

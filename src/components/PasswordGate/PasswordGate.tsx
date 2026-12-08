@@ -1,44 +1,16 @@
 'use client';
 
-import React, { useState, useEffect, useTransition } from 'react';
+import React, { useState, useTransition } from 'react';
 import Image from 'next/image';
 import { Heading } from '@/components/Heading';
 import { Button } from '@/components/Button/Button';
-import {
-  checkPasswordGateStatusAction,
-  verifyPasswordGateAction,
-} from '@/lib/auth/passwordActions';
+import { verifyPasswordGateAction } from '@/lib/auth/passwordActions';
 import styles from './PasswordGate.module.scss';
 
-interface PasswordGateProps {
-  children: React.ReactNode;
-}
-
-export function PasswordGate({ children }: PasswordGateProps) {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+export function PasswordGate() {
   const [passwordInput, setPasswordInput] = useState('');
   const [hasError, setHasError] = useState(false);
   const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    let isMounted = true;
-
-    checkPasswordGateStatusAction()
-      .then(({ isAuthenticated: authed }) => {
-        if (isMounted) {
-          setIsAuthenticated(authed);
-        }
-      })
-      .catch(() => {
-        if (isMounted) {
-          setIsAuthenticated(false);
-        }
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +21,14 @@ export function PasswordGate({ children }: PasswordGateProps) {
         const { success } = await verifyPasswordGateAction(passwordInput);
         if (success) {
           setHasError(false);
-          setIsAuthenticated(true);
+          if (
+            window.location.pathname === '/unlock' ||
+            window.location.pathname.endsWith('/unlock')
+          ) {
+            window.location.replace('/');
+          } else {
+            window.location.reload();
+          }
         } else {
           setHasError(true);
         }
@@ -59,26 +38,6 @@ export function PasswordGate({ children }: PasswordGateProps) {
     });
   };
 
-  // Prevent flash of content or gate while checking server-side httpOnly cookie
-  if (isAuthenticated === null) {
-    return (
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          backgroundColor: '#000000',
-          zIndex: 999999,
-        }}
-      />
-    );
-  }
-
-  // Once authenticated, render normal website content
-  if (isAuthenticated) {
-    return <>{children}</>;
-  }
-
-  // Otherwise, lock everything and render the PasswordGate
   return (
     <div
       className={styles.gateContainer}

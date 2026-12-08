@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { Header } from '@/components/Header/Header';
 import { Heading } from '@/components/Heading';
 import styles from './PageHero.module.scss';
@@ -21,8 +22,10 @@ export function PageHero({
   imageSrc,
   imageAlt,
 }: PageHeroProps) {
+  const tCommon = useTranslations('Common');
+
   return (
-    <section className={styles.heroSection} aria-label="Brand Story Hero">
+    <section className={styles.heroSection} aria-label={tCommon('heroBannerAriaLabel')}>
       {/* Top Header with Logo and Language Switcher */}
       <Header currentLocale={currentLocale} currentPath={currentPath} />
 
@@ -39,7 +42,7 @@ export function PageHero({
         </div>
 
         {/* AI Marker Badge */}
-        <div className={styles.aiBadge} aria-label="AI generated image" title="AI generated">
+        <div className={styles.aiBadge} aria-label={tCommon('aiBadge')} title={tCommon('aiBadge')}>
           <span>AI</span>
         </div>
 

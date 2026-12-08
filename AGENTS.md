@@ -83,6 +83,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Лише **один тег `<h1>`** на кожній сторінці, сувора ієрархія `<h1>` ➔ `<h2>` ➔ `<h3>`.
 - Кожна сторінка експортує `generateMetadata()` з унікальними `title`, `description`, `alternates.languages` (`en`/`de`), `canonical` (на базі `process.env.NEXT_PUBLIC_SITE_URL || 'https://crewrepublic.de'`) та OpenGraph.
+- **Sitemap (`src/app/sitemap.ts`)**: для кожного маршруту в `ROUTES` використовується явна дата `lastModified` (`YYYY-MM-DD`), а не динамічний `new Date()`. При зміні контенту конкретної сторінки обов'язково оновлювати її `lastModified` у тому ж коміті (і не оновлювати дати для незмінених сторінок).
 - Hero-зображення завантажуються через `next/image` з `priority` та `sizes`.
 - Для всіх зображень і контейнерів резервуються розміри (`aspect-ratio` / `width` & `height`) для нульового CLS.
 

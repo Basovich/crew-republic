@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Navigation } from '@/components/Navigation/Navigation';
 import styles from './FloatingActions.module.scss';
 
@@ -15,6 +16,8 @@ export function FloatingActions({
   hideNavigation = false,
   onShopClick,
 }: FloatingActionsProps) {
+  const tCommon = useTranslations('Common');
+
   return (
     <>
       {/* Centered Sticky Interactive Menu & Panel */}
@@ -24,10 +27,10 @@ export function FloatingActions({
       <a
         href="https://www.crew-republic-shop.de/"
         target="_blank"
-        rel="noopener noreferrer"
+        rel="nofollow noopener noreferrer"
         className={styles.shopButton}
         onClick={onShopClick}
-        aria-label="CREW Republic Shop"
+        aria-label={tCommon('shopAriaLabel')}
       >
         <span className={styles.iconWrapper}>
           {/* Default state: Outlined can with black text */}

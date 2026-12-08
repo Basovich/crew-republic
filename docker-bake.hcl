@@ -57,6 +57,11 @@ variable "NEXT_PUBLIC_SITE_URL" {
   default = "https://www.crewrepublic.de"
 }
 
+variable "NEXT_PUBLIC_ALLOW_INDEXING" {
+  type    = string
+  default = "false"
+}
+
 variable "NEXT_PUBLIC_ENABLE_ETRACKER" {
   type    = string
   default = "false"
@@ -81,6 +86,7 @@ target "_common" {
   args = {
     CI_REGISTRY                 = CI_REGISTRY
     NEXT_PUBLIC_SITE_URL        = NEXT_PUBLIC_SITE_URL
+    NEXT_PUBLIC_ALLOW_INDEXING  = NEXT_PUBLIC_ALLOW_INDEXING
     NEXT_PUBLIC_ENABLE_ETRACKER = NEXT_PUBLIC_ENABLE_ETRACKER
     NEXT_PUBLIC_ETRACKER_CODE   = NEXT_PUBLIC_ETRACKER_CODE
   }

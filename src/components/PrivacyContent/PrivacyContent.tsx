@@ -73,7 +73,7 @@ function renderInlineNodes(nodes: PrivacyInlineNode[]) {
         key={`lnk-${idx}`}
         href={node.href}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="nofollow noopener noreferrer"
       >
         {node.label}
       </a>

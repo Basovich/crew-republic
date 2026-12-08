@@ -39,11 +39,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: '/images/beers/drunken-sailor.webp',
-          width: 800,
-          height: 800,
+          width: 200,
+          height: 347,
           alt: 'Drunken Sailor India Pale Ale',
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${t('title')} | CREW Republic`,
+      description: t('description'),
+      images: [`${BASE_URL}/images/beers/drunken-sailor.webp`],
     },
   };
 }
@@ -100,17 +106,12 @@ export default async function DrunkenSailorPage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'Drunken Sailor IPA',
+    url: `${BASE_URL}${locale === 'en' ? '/drunken-sailor' : '/de/drunken-sailor'}`,
     image: `${BASE_URL}/images/beers/drunken-sailor.webp`,
     description: t('description'),
     brand: {
       '@type': 'Brand',
       name: 'CREW Republic',
-    },
-    offers: {
-      '@type': 'Offer',
-      url: `${BASE_URL}/drunken-sailor`,
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
     },
   };
 

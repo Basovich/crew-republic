@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -59,6 +60,7 @@ export function HeroSlider({
   line1 = 'BECAUSE GOOD COMPANY',
   line2 = 'DESERVES BETTER BEER.',
 }: HeroSliderProps) {
+  const tHero = useTranslations('Hero');
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Slider track refs
@@ -297,7 +299,7 @@ export function HeroSlider({
       : [line2];
 
   return (
-    <section className={styles.heroSection} aria-label="Hero showcase">
+    <section className={styles.heroSection} aria-label={tHero('ariaLabel')}>
       <div className={styles.sliderContainer} ref={containerRef}>
         {/* Parallax wrapper isolates vertical scroll parallax from horizontal loop track */}
         <div className={styles.parallaxWrapper} ref={parallaxRef}>

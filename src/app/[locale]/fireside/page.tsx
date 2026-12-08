@@ -39,8 +39,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: '/images/beers/fireside.webp',
-          width: 800,
-          height: 800,
+          width: 230,
+          height: 460,
           alt: 'Fireside Red Ale',
         },
       ],
@@ -103,17 +103,12 @@ export default async function FiresidePage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'Fireside Red Ale',
+    url: `${BASE_URL}${locale === 'en' ? '/fireside' : '/de/fireside'}`,
     image: `${BASE_URL}/images/beers/fireside.webp`,
     description: t('description'),
     brand: {
       '@type': 'Brand',
       name: 'CREW Republic',
-    },
-    offers: {
-      '@type': 'Offer',
-      url: `${BASE_URL}${locale === 'en' ? '/contact' : '/de/contact'}`,
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
     },
   };
 

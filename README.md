@@ -17,10 +17,10 @@ This application is built and deployed as a **Next.js Node.js Server (`next buil
 
 1. **Internationalization Proxy (`src/proxy.ts`)**: Handles locale negotiation and clean URL routing via `next-intl` (`localePrefix: 'as-needed'` — English served at `/`, German served at `/de`).
 2. **Server-Side Password Protection (`PasswordGate`)**:
-   - When `SITE_PASSWORD` is configured in the server environment, password verification runs **exclusively on the server** via Next.js Server Actions (`src/lib/auth/passwordActions.ts`) and `src/proxy.ts`.
-   - Neither the password nor the expected token is ever bundled into client-side JavaScript.
-   - Upon successful authentication, the server issues an **`httpOnly`**, `SameSite=Lax` cookie (`crew_access_token`) containing a cryptographic **HMAC-SHA256** signature derived from `SITE_PASSWORD` and `SITE_PASSWORD_SECRET`. Manually forged cookies are rejected and stripped by `src/proxy.ts`.
-   - If `SITE_PASSWORD` is left empty or omitted (`isPasswordGateEnabled() === false`), the `<PasswordGate>` component is **not mounted or rendered at all** in the Server Component tree (`src/app/[locale]/layout.tsx`), delivering pure SSR HTML with zero overlay or client-side auth requests.
+   - When `SITE_PASSWORD` is configured in the server runtime environment (e.g. on Staging), `src/proxy.ts` enforces access control on **every incoming request** (including statically pre-rendered SSG pages and dynamic 404 routes) by checking the `httpOnly` HMAC-SHA256 cookie (`crew_access_token`) and internally rewriting unauthenticated requests to `/unlock`.
+   - Password verification runs **exclusively on the server** via Next.js Server Actions (`src/lib/auth/passwordActions.ts`). Neither the password nor the expected token is ever bundled into client-side JavaScript.
+   - Manually forged cookies are rejected and stripped by `src/proxy.ts`.
+   - **Important for Production**: Leave `SITE_PASSWORD` empty or **completely unset** in Production CI/CD variables (do not set it in runtime either). When `SITE_PASSWORD` is unset, `src/proxy.ts` bypasses the gate completely and all pages are served directly as pure SSG HTML (with normal 404 handling).
 3. **On-the-fly Image Optimization (`next/image`)**: Automatic WebP/AVIF resizing and caching.
 
 ---
@@ -36,9 +36,10 @@ cp .env.example .env.production
 | Variable | Required | Default | Description |
 | :--- | :---: | :--- | :--- |
 | `NEXT_PUBLIC_SITE_URL` | **Yes** | `https://crewrepublic.de` | Public canonical base URL (without trailing slash). Used to generate SEO metadata, `canonical` links, `hreflang` alternates (`en` / `de`), and OpenGraph tags. Set to the staging domain on staging (e.g. `https://staging.crewrepublic.de`) and production domain on live (`https://crewrepublic.de`). |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | No | `false` | Controls search engine indexing (`robots.txt` and `<meta name="robots">`). Keep `false` on staging/dev (`Disallow: /`, `noindex, nofollow`) and set to `true` on production to allow indexing and expose `/sitemap.xml`. |
 | `NEXT_PUBLIC_ENABLE_ETRACKER` | No | `false` | Controls whether the **etracker 6.0** analytics script (`_etLoader`, `data-block-cookies="true"`) is injected into `<head>` in `src/app/[locale]/layout.tsx`. Always disabled during local development (`NODE_ENV !== 'production'`). Set to `false` on staging (unless testing analytics) and `true` on production. |
 | `NEXT_PUBLIC_ETRACKER_CODE` | No | `1BEBdV` | etracker account secure code (`data-secure-code`) used when `NEXT_PUBLIC_ENABLE_ETRACKER=true`. |
-| `SITE_PASSWORD` | No | *(empty — disabled)* | Server-only password for staging/pre-launch protection. If set, the site requires this password before rendering content. When left empty or unset, `<PasswordGate>` is completely bypassed on the server in `layout.tsx` and not added to the DOM. |
+| `SITE_PASSWORD` | No | *(empty — disabled)* | Server-only password for staging/pre-launch protection. If set at runtime, `src/proxy.ts` protects all routes (both SSG pages and dynamic routes). **Must remain empty/unset on Production** (otherwise dynamic routes such as 404 will trigger the PasswordGate). |
 | `SITE_PASSWORD_SECRET` | No | *(derived from `SITE_PASSWORD`)* | Optional server-only cryptographic secret key used to sign the `httpOnly` HMAC-SHA256 access cookie (`crew_access_token`). Recommended when `SITE_PASSWORD` is enabled (e.g. a 32-byte random hex string). |
 | `NODE_ENV` | **Yes** | `production` | Must be set to `production` when building and running on staging/production servers. |
 | `PORT` | No | `3000` | Internal TCP port on which `next start` listens. |
@@ -84,6 +85,9 @@ npm run lint
 npx tsc --noEmit
 ```
 
+### Sitemap & `lastmod` Maintenance (`src/app/sitemap.ts`)
+Each route in `src/app/sitemap.ts` defines an explicit `lastModified` date (`YYYY-MM-DD`) instead of using the dynamic build timestamp (`new Date()`). Whenever you update the content of a specific page, update only that route's `lastModified` value in the same commit so search engines receive accurate change signals.
+
 ---
 
 ## 5. Docker (Production & Local Development)
@@ -104,9 +108,11 @@ GitLab CI/CD provides `CI_REGISTRY`, `CI_REGISTRY_IMAGE`, `CI_COMMIT_REF_SLUG`, 
 - `EXTERNAL_PORT`: Host port published for the app container (default in CI: `3032`, per wiki "Infrastruktur")
 - `SITE_URL`: Public site URL, maintained as an environment-scoped CI/CD variable in the GitLab project settings (staging: `https://dev-docker-crewrepublic-de.k1net.de`, production: `https://www.crewrepublic.de`); used as GitLab environment URL and as build-time `NEXT_PUBLIC_SITE_URL`
 - `NEXT_PUBLIC_SITE_URL`: Public canonical base URL, derived from `SITE_URL` in `build:docker`/`deploy:docker`
-- `SITE_PASSWORD` / `SITE_PASSWORD_SECRET`: Optional server-side password protection, set as protected/masked CI/CD variables for staging
+- `NEXT_PUBLIC_ALLOW_INDEXING`: Build-time variable controlling `robots.txt` and `<meta name="robots">` (`false` by default in `Dockerfile` / `docker-bake.hcl`). **Must be set to `true` for Production (`main`)** in GitLab CI/CD Variables and kept `false` on Staging.
+- `NEXT_PUBLIC_ENABLE_ETRACKER`: Build-time variable controlling etracker 6.0 injection (`false` by default in `Dockerfile` / `docker-bake.hcl`). **Must be set to `true` for Production (`main`)** and kept `false` on Staging.
+- `SITE_PASSWORD` / `SITE_PASSWORD_SECRET`: Optional server-side password protection, set as protected/masked CI/CD variables for **Staging only** (leave unset on Production).
 
-`NEXT_PUBLIC_*` variables are inlined into the client bundle at build time; the bake build uses the production defaults from the `Dockerfile` build args.
+> **Important (Production vs. Staging Builds):** All `NEXT_PUBLIC_*` variables (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_ALLOW_INDEXING`, `NEXT_PUBLIC_ENABLE_ETRACKER`) are inlined at **build time** (`npm run build` / `docker buildx bake`). **Do not promote or reuse a Docker image built for Staging on Production.** Always run a dedicated Production build (`build:docker` on `main`) with `NEXT_PUBLIC_ALLOW_INDEXING=true` and `NEXT_PUBLIC_ENABLE_ETRACKER=true` so Production is not accidentally deployed with `noindex` or disabled analytics.
 
 ### Production / Staging with Docker Compose
 ```bash

@@ -39,11 +39,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: '/images/beers/jackpot.webp',
-          width: 800,
-          height: 800,
+          width: 200,
+          height: 349,
           alt: 'Jackpot Hazy IPA',
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${t('title')} | CREW Republic`,
+      description: t('description'),
+      images: [`${BASE_URL}/images/beers/jackpot.webp`],
     },
   };
 }
@@ -100,17 +106,12 @@ export default async function JackpotPage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'Jackpot Hazy IPA',
+    url: `${BASE_URL}${locale === 'en' ? '/jackpot' : '/de/jackpot'}`,
     image: `${BASE_URL}/images/beers/jackpot.webp`,
     description: t('description'),
     brand: {
       '@type': 'Brand',
       name: 'CREW Republic',
-    },
-    offers: {
-      '@type': 'Offer',
-      url: 'https://crewrepublic.de/shop',
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
     },
   };
 

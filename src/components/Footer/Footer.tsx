@@ -11,6 +11,7 @@ import styles from './Footer.module.scss';
 
 export function Footer() {
   const t = useTranslations('Footer');
+  const tNav = useTranslations('Navigation');
   const locale = useLocale();
   const pathname = usePathname();
   const { scrollToTop } = useSmoothScroll();
@@ -97,7 +98,7 @@ export function Footer() {
                 href={pathname}
                 locale="en"
                 className={`${styles.flagBtn} ${locale === 'en' ? styles.active : ''}`}
-                aria-label="Switch to English"
+                aria-label={tNav('switchToEnglish')}
               >
                 <UsFlag className={styles.flagIcon} />
               </Link>
@@ -105,7 +106,7 @@ export function Footer() {
                 href={pathname}
                 locale="de"
                 className={`${styles.flagBtn} ${locale === 'de' ? styles.active : ''}`}
-                aria-label="Switch to German"
+                aria-label={tNav('switchToGerman')}
               >
                 <GermanFlag className={styles.flagIcon} />
               </Link>
@@ -119,7 +120,7 @@ export function Footer() {
               <a
                 href="https://www.instagram.com/crewrepublic/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className={styles.drukLink}
               >
                 {t('instagram')}
@@ -127,7 +128,7 @@ export function Footer() {
               <a
                 href="https://www.facebook.com/CREWrepublic.de/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className={styles.drukLink}
               >
                 {t('facebook')}
@@ -135,7 +136,7 @@ export function Footer() {
               <a
                 href="https://untappd.com/CREWrepublic"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className={styles.drukLink}
               >
                 {t('untappd')}
@@ -149,7 +150,7 @@ export function Footer() {
           <Button
             href="https://www.crew-republic-shop.de/"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             variant="primary"
             size="giant"
           >

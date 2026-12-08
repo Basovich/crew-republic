@@ -52,7 +52,7 @@ export function Button({
 
   // External link
   if (href && (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:'))) {
-    const safeRel = target === '_blank' ? (rel || 'noopener noreferrer') : rel;
+    const safeRel = target === '_blank' ? (rel || 'nofollow noopener noreferrer') : rel;
     return (
       <a
         href={href}

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/Button/Button';
 import { Heading } from '@/components/Heading';
 import styles from './RepresentSection.module.scss';
@@ -45,6 +46,7 @@ export function RepresentSection({
   badgeIcon,
   id = 'represent-heading',
 }: RepresentSectionProps) {
+  const tCommon = useTranslations('Common');
   // Resolve slides: if images or imageSrc provided, use them; otherwise use DEFAULT_SLIDES
   const resolvedSlides = React.useMemo(() => {
     if (images && images.length > 0) return images;
@@ -156,7 +158,7 @@ export function RepresentSection({
 
         {/* Decorative badge area anchored to bottom right */}
         <div className={styles.bottomRightArea}>
-          <div className={styles.aiBadge} aria-label="AI generated image" title="AI generated">
+          <div className={styles.aiBadge} aria-label={tCommon('aiBadge')} title={tCommon('aiBadge')}>
             <span>AI</span>
           </div>
           {badgeIcon && <div className={styles.badgeWrapper}>{badgeIcon}</div>}

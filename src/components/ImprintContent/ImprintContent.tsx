@@ -45,7 +45,7 @@ export function ImprintContent({ data }: ImprintContentProps) {
             <a
               href={mapsUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className={styles.addressLink}
               title={`${data.street}, ${data.city}, ${data.country} on Google Maps`}
               aria-label={`${data.street}, ${data.city}, ${data.country} on Google Maps`}

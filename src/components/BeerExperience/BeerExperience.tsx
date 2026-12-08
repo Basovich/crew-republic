@@ -1405,7 +1405,7 @@ export function BeerExperience({
                     variant="primary"
                     size="lg"
                     target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    rel={isExternal ? 'nofollow noopener noreferrer' : undefined}
                     className={styles.shopButton}
                   >
                     {t.shop.button}

@@ -150,7 +150,7 @@ export function Navigation({ className }: NavigationProps) {
           <nav
             ref={linksListRef}
             className={styles.linksList}
-            aria-label="Main Navigation"
+            aria-label={t('mainNavigation')}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
           >
@@ -193,7 +193,7 @@ export function Navigation({ className }: NavigationProps) {
               locale="en"
               onClick={closeMenu}
               className={`${styles.flagBtn} ${locale === 'en' ? styles.flagBtnActive : ''}`}
-              aria-label="Switch to English"
+              aria-label={t('switchToEnglish')}
               tabIndex={isOpen ? 0 : -1}
             >
               <UsFlag className={styles.flagIcon} />
@@ -203,7 +203,7 @@ export function Navigation({ className }: NavigationProps) {
               locale="de"
               onClick={closeMenu}
               className={`${styles.flagBtn} ${locale === 'de' ? styles.flagBtnActive : ''}`}
-              aria-label="Switch to German"
+              aria-label={t('switchToGerman')}
               tabIndex={isOpen ? 0 : -1}
             >
               <GermanFlag className={styles.flagIcon} />

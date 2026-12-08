@@ -42,10 +42,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         {
           url: `${BASE_URL}/images/brand-story/brand-story-hero.webp`,
           width: 1200,
-          height: 600,
+          height: 548,
           alt: 'CREW Republic Brand Story',
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${t('title')} | CREW Republic`,
+      description: t('description'),
+      images: [`${BASE_URL}/images/brand-story/brand-story-hero.webp`],
     },
   };
 }

@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -43,6 +44,7 @@ export function StorySectionClient({
   imagePosition,
   headingClassName,
 }: StorySectionClientProps) {
+  const tCommon = useTranslations('Common');
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -218,7 +220,7 @@ export function StorySectionClient({
                 className={styles.image}
               />
             </div>
-            <div className={styles.aiBadge} aria-label="AI generated image" title="AI generated">
+            <div className={styles.aiBadge} aria-label={tCommon('aiBadge')} title={tCommon('aiBadge')}>
               <span>AI</span>
             </div>
           </div>

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { drukHeavy, drukTextHeavy } from '@/fonts/fonts';
-import { PasswordGate } from '@/components/PasswordGate';
 import { AgeGate } from '@/components/AgeGate';
 import { NotFoundView } from '@/components/NotFoundView';
 import enMessages from '@/messages/en.json';
@@ -43,10 +42,8 @@ export default async function GlobalNotFound() {
     >
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <PasswordGate>
-            <AgeGate />
-            <NotFoundView />
-          </PasswordGate>
+          <AgeGate />
+          <NotFoundView />
         </NextIntlClientProvider>
       </body>
     </html>

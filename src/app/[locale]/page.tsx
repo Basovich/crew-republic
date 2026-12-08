@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Header } from '@/components/Header/Header';
 import { HeroSlider } from '@/components/HeroSlider/HeroSlider';
@@ -9,6 +10,51 @@ import { FloatingActions } from '@/components/FloatingActions/FloatingActions';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
+}
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://crewrepublic.de';
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Pages.home' });
+
+  const canonicalUrl = locale === 'en' ? `${BASE_URL}/` : `${BASE_URL}/de`;
+
+  return {
+    title: t('title'),
+    description: t('description'),
+    metadataBase: new URL(BASE_URL),
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        en: `${BASE_URL}/`,
+        de: `${BASE_URL}/de`,
+        'x-default': `${BASE_URL}/`,
+      },
+    },
+    openGraph: {
+      title: t('title'),
+      description: t('description'),
+      url: canonicalUrl,
+      siteName: 'CREW Republic',
+      locale: locale === 'en' ? 'en_US' : 'de_DE',
+      type: 'website',
+      images: [
+        {
+          url: `${BASE_URL}/images/hero/slide-1.webp`,
+          width: 974,
+          height: 548,
+          alt: 'CREW Republic Craft Beer',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('title'),
+      description: t('description'),
+      images: [`${BASE_URL}/images/hero/slide-1.webp`],
+    },
+  };
 }
 
 export default async function HomePage({ params }: PageProps) {
@@ -32,8 +78,50 @@ export default async function HomePage({ params }: PageProps) {
     award7: tAwards('awards.award7'),
   };
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${BASE_URL}/#organization`,
+        name: 'CREW Republic Brewery GmbH',
+        url: BASE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${BASE_URL}/images/Logo-Header.svg`,
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Kirschbaumweg 19',
+          postalCode: '50996',
+          addressLocality: 'Cologne',
+          addressCountry: 'DE',
+        },
+        sameAs: [
+          'https://www.instagram.com/crewrepublic/',
+          'https://www.facebook.com/CREWrepublic.de/',
+          'https://untappd.com/CREWrepublic',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${BASE_URL}/#website`,
+        url: BASE_URL,
+        name: 'CREW Republic',
+        inLanguage: locale === 'de' ? 'de-DE' : 'en-US',
+        publisher: {
+          '@id': `${BASE_URL}/#organization`,
+        },
+      },
+    ],
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Top Header with Logo & Language Switcher */}
       <Header currentLocale={locale} />
 
@@ -66,14 +154,14 @@ export default async function HomePage({ params }: PageProps) {
         buttons={[
           {
             label: tCrewmunity('instagram'),
-            href: 'https://www.instagram.com/crewrepublicbrewery/',
+            href: 'https://www.instagram.com/crewrepublic/',
             variant: 'primary',
             size: 'lg',
             target: '_blank',
           },
           {
             label: tCrewmunity('facebook'),
-            href: 'https://www.facebook.com/crewrepublic',
+            href: 'https://www.facebook.com/CREWrepublic.de/',
             variant: 'secondary',
             size: 'lg',
             target: '_blank',

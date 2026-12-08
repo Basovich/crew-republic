@@ -1,15 +1,21 @@
 {
   "Hero": {
     "line1": "BECAUSE GOOD COMPANY",
-    "line2": "DESERVES BETTER BEER."
+    "line2": "DESERVES BETTER BEER.",
+    "ariaLabel": "Hero showcase"
   },
   "Common": {
     "menu": "MENU",
-    "shop": "SHOP"
+    "shop": "SHOP",
+    "shopAriaLabel": "CREW Republic Shop",
+    "aiBadge": "AI generated image",
+    "heroBannerAriaLabel": "Page Hero"
   },
   "Navigation": {
     "menu": "MENU",
     "home": "HOME",
+    "homeAriaLabel": "CREW Republic Home",
+    "mainNavigation": "Main Navigation",
     "brandStory": "BRAND STORY",
     "drunkenSailor": "DRUNKEN SAILOR",
     "jackpot": "JACKPOT",
@@ -18,6 +24,9 @@
     "openMenu": "Open Menu",
     "closeMenu": "Close Menu",
     "switchLanguage": "Switch language",
+    "languageSelection": "Language selection",
+    "switchToEnglish": "Switch to English",
+    "switchToGerman": "Switch to German",
     "sideIndicator": {
       "ahoy": "AHOY",
       "howdy": "HOWDY",
@@ -32,6 +41,10 @@
     }
   },
   "Pages": {
+    "home": {
+      "title": "CREW Republic | Because Good Company Deserves Better Beer",
+      "description": "Independent craft beer brewery from Munich. Discover Drunken Sailor IPA, Jackpot Hazy IPA, Fireside Red Ale and our rebellious brewing story."
+    },
     "brandStory": {
       "title": "Brand Story",
       "heading": "BRAND STORY",
@@ -76,7 +89,7 @@
       "shop": {
         "heading": "Grab yours now!",
         "button": "Buy Drunken sailor",
-        "url": "https://crewrepublic.de/shop"
+        "url": "https://www.crew-republic-shop.de/CREW-Republic-Drunken-Sailor-India-Pale-Ale"
       }
     },
     "jackpot": {
@@ -118,7 +131,7 @@
       "shop": {
         "heading": "Grab yours now!",
         "button": "Buy Jackpot",
-        "url": "https://crewrepublic.de/shop"
+        "url": "https://www.crew-republic-shop.de/CREW-Republic-Jackpot-Hazy-IPA/"
       }
     },
     "fireside": {
@@ -157,7 +170,7 @@
       "shop": {
         "heading": "Tap yours now!",
         "button": "contact to crewlaborate",
-        "url": "/contact"
+        "url": "https://www.crew-republic-shop.de/"
       }
     },
     "contact": {

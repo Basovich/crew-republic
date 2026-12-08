@@ -20,6 +20,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${t('title')} | CREW Republic`,
     description: t('description'),
+    robots: {
+      index: false,
+      follow: false,
+    },
     metadataBase: new URL(BASE_URL),
     alternates: {
       canonical: `${BASE_URL}${localizedPath}`,
@@ -39,8 +43,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: [
         {
           url: `${BASE_URL}/images/privacy-policy/privacy-policy-hero.webp`,
-          width: 1200,
-          height: 600,
+          width: 1100,
+          height: 502,
           alt: 'CREW Republic Imprint',
         },
       ],
