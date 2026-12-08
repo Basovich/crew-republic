@@ -174,11 +174,6 @@
       "title": "Impressum",
       "heading": "IMPRESSUM",
       "description": "Impressum, rechtliche Hinweise und Unternehmensangaben der CREW Republic Brewery GmbH."
-    },
-    "gtc": {
-      "title": "AGB",
-      "heading": "AGB",
-      "description": "Allgemeine Geschäftsbedingungen (AGB) der CREW Republic Brewery GmbH – alle wichtigen Informationen auf einen Blick."
     }
   },
   "Footer": {
@@ -195,7 +190,6 @@
     "fireside": "FIRESIDE",
     "ourService": "Unser Service für dich",
     "privacyPolicy": "DATENSCHUTZ",
-    "gtc": "AGB",
     "imprint": "IMPRESSUM",
     "crewmunity": "CREWmunity",
     "instagram": "INSTAGRAM",
@@ -292,1024 +286,858 @@
       "imageAlt": "CREW Republic Datenschutzerklärung - Informationen zum Datenschutz"
     },
     "content": {
-      "heading": "Datenschutz",
-      "date": "Stand: 10.04.2026",
+      "heading": "Datenschutzerklärung",
+      "intro": [
+        {
+          "type": "p",
+          "content": [
+            "Herzlich Willkommen auf der Datenschutzerklärung unserer Webseite. Als Betreiber der Homepage ",
+            {
+              "type": "link",
+              "href": "https://crewrepublic.de/",
+              "label": "https://crewrepublic.de/"
+            },
+            " und des hiermit verbundenen Online-Shops nehmen wir als verantwortliche Stelle den Schutz Ihrer personenbezogenen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften, Ihrer Auswahl im Cookie-Banner, sowie dieser Datenschutzerklärung."
+          ]
+        }
+      ],
+      "date": "Stand: 23.11.2026",
       "sections": [
         {
           "id": "privacy-sec-1",
-          "title": "1) Einleitung und Kontaktdaten des Verantwortlichen",
+          "title": "Name und Anschrift der verantwortlichen Stelle",
           "blocks": [
             {
               "type": "p",
-              "lead": "1.1",
               "content": [
-                "Wir freuen uns, dass Sie unsere Website besuchen, und bedanken uns für Ihr Interesse. Im Folgenden informieren wir Sie über den Umgang mit Ihren personenbezogenen Daten bei der Nutzung unserer Website. Personenbezogene Daten sind hierbei alle Daten, mit denen Sie persönlich identifiziert werden können."
+                "Der Verantwortliche im Sinne der Datenschutz-Grundverordnung und anderer nationaler Datenschutzgesetze der Mitgliedsstaaten sowie sonstiger datenschutzrechtlicher Bestimmungen ist die:"
               ]
             },
             {
               "type": "p",
-              "lead": "1.2",
               "content": [
-                "Verantwortlicher für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist CREW Republic Brewery GmbH, Andreas-Danzer-Weg 30, 85716 Unterschleißheim, Deutschland, Tel.: 089 411471290, E-Mail: crew@crewrepublic.de. Der für die Verarbeitung von personenbezogenen Daten Verantwortliche ist diejenige natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten entscheidet."
+                "CREW Republic Brewery GmbH",
+                {
+                  "type": "br"
+                },
+                "Kirschbaumweg 19",
+                {
+                  "type": "br"
+                },
+                "50996 Köln",
+                {
+                  "type": "br"
+                },
+                "Tel.: +49 (0) 6561 14-0",
+                {
+                  "type": "br"
+                },
+                "E-Mail: ",
+                {
+                  "type": "link",
+                  "href": "mailto:crew@crewrepublic.de",
+                  "label": "crew@crewrepublic.de"
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "content": [
+                "Bei Anfragen zum Thema Datenschutz wenden Sie sich gern mit dem Stichwort „Datenschutz Homepage“ an unseren externen Datenschutzbeauftragten der ",
+                {
+                  "type": "link",
+                  "href": "https://www.prico.de/",
+                  "label": "Prico GmbH"
+                },
+                ". Bitte richten Sie Ihre Anfrage an Sebastian Feldmann, ",
+                {
+                  "type": "link",
+                  "href": "mailto:s.feldmann@prico.de",
+                  "label": "s.feldmann@prico.de"
+                },
+                "."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-2",
-          "title": "2) Datenerfassung beim Besuch unserer Website",
+          "title": "Allgemeines zur Datenverarbeitung",
           "blocks": [
             {
-              "type": "p",
-              "lead": "2.1",
-              "content": [
-                "Bei der bloß informatorischen Nutzung unserer Website, also wenn Sie sich nicht registrieren oder uns anderweitig Informationen übermitteln, erheben wir nur solche Daten, die Ihr Browser an den Seitenserver übermittelt (sog. „Server-Logfiles“). Wenn Sie unsere Website aufrufen, erheben wir die folgenden Daten, die für uns technisch erforderlich sind, um Ihnen die Website anzuzeigen:"
-              ]
-            },
-            {
-              "type": "ul",
-              "items": [
-                "Unsere besuchte Website",
-                "Datum und Uhrzeit zum Zeitpunkt des Zugriffes",
-                "Menge der gesendeten Daten in Byte",
-                "Quelle/Verweis, von welchem Sie auf die Seite gelangten",
-                "Verwendeter Browser",
-                "Verwendetes Betriebssystem",
-                "Verwendete IP-Adresse (ggf.: in anonymisierter Form)"
-              ]
+              "type": "h3",
+              "text": "Umfang der Verarbeitung personenbezogener Daten"
             },
             {
               "type": "p",
               "content": [
-                "Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der Verbesserung der Stabilität und Funktionalität unserer Website. Eine Weitergabe oder anderweitige Verwendung der Daten findet nicht statt. Wir behalten uns allerdings vor, die Server-Logfiles nachträglich zu überprüfen, sollten konkrete Anhaltspunkte auf eine rechtswidrige Nutzung hinweisen."
+                "Wir verarbeiten personenbezogene Daten der Besucher unserer Webseite grundsätzlich nur, soweit dies zur Bereitstellung einer funktionsfähigen Webseite sowie der Inhalte und Leistungen erforderlich ist. Die darüber hinausgehende Verarbeitung personenbezogener Daten erfolgt regelmäßig nur nach Einwilligung des Besuchers der Webseite. Eine Ausnahme gilt in solchen Fällen, in denen eine vorherige Einholung einer Einwilligung aus tatsächlichen Gründen nicht möglich ist und die Verarbeitung der Daten durch gesetzliche Vorschriften gestattet ist."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Rechtsgrundlagen für die Verarbeitung personenbezogener Daten"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Soweit wir für Verarbeitungsvorgänge personenbezogener Daten eine Einwilligung der betroffenen Person einholen, dient Art. 6 Abs. 1 lit. a) DSGVO als Rechtsgrundlage."
               ]
             },
             {
               "type": "p",
-              "lead": "2.2",
               "content": [
-                "Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung personenbezogener Daten und anderer vertraulicher Inhalte (z.B. Bestellungen oder Anfragen an den Verantwortlichen) eine SSL-bzw. TLS-Verschlüsselung. Sie können eine verschlüsselte Verbindung an der Zeichenfolge „https://“ und dem Schloss-Symbol in Ihrer Browserzeile erkennen."
+                "Bei der Verarbeitung von personenbezogenen Daten, die zur Erfüllung eines Vertrages, dessen Vertragspartei die betroffene Person ist, erforderlich ist, dient Art. 6 Abs. 1 lit. b) DSGVO als Rechtsgrundlage. Dies gilt auch für Verarbeitungsvorgänge, die zur Durchführung vorvertraglicher Maßnahmen erforderlich sind."
+              ]
+            },
+            {
+              "type": "p",
+              "content": [
+                "Soweit eine Verarbeitung personenbezogener Daten zur Erfüllung einer rechtlichen Verpflichtung erforderlich ist, der unser Unternehmen unterliegt, dient Art. 6 Abs. 1 lit. c) DSGVO als Rechtsgrundlage."
+              ]
+            },
+            {
+              "type": "p",
+              "content": [
+                "Ist die Verarbeitung zur Wahrung eines berechtigten Interesses unseres Unternehmens oder eines Dritten erforderlich und überwiegen die Interessen, Grundrechte und Grundfreiheiten des Betroffenen das erstgenannte Interesse nicht, so dient Art. 6 Abs. 1 lit. f) DSGVO als Rechtsgrundlage für die Verarbeitung."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Datenlöschung und Speicherdauer"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Ihre personenbezogenen Daten werden gelöscht oder gesperrt, sobald der Zweck der Speicherung entfällt und keine gesetzlichen Aufbewahrungsfristen oder andere Erforderlichkeiten dem entgegenstehen."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-3",
-          "title": "3) Cookies",
+          "title": "Bereitstellung der Webseite und Erstellung von Logfiles",
           "blocks": [
             {
+              "type": "h3",
+              "text": "Beschreibung und Umfang der Datenverarbeitung"
+            },
+            {
               "type": "p",
               "content": [
-                "Um den Besuch unserer Website attraktiv zu gestalten und die Nutzung bestimmter Funktionen zu ermöglichen, verwenden wir Cookies, also kleine Textdateien, die auf Ihrem Endgerät abgelegt werden. Teilweise werden diese Cookies nach Schließen des Browsers automatisch wieder gelöscht (sog. „Session-Cookies“), teilweise verbleiben diese Cookies länger auf Ihrem Endgerät und ermöglichen das Speichern von Seiteneinstellungen (sog. „persistente Cookies“). Im letzteren Fall können Sie die Speicherdauer der Übersicht zu den Cookie-Einstellungen Ihres Webbrowsers entnehmen."
+                "Bei jedem Aufruf unserer Internetseite werden automatisiert Daten und Informationen vom Computersystem des aufrufenden Rechners erfasst. Folgende Daten werden hierbei erhoben:"
+              ]
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Informationen über den Browsertyp und die verwendete Version",
+                "Das Betriebssystem des Nutzers",
+                "Den Internet-Service-Provider des Nutzers",
+                "Die IP-Adresse des Nutzers",
+                "Datum und Uhrzeit des Zugriffs",
+                "Webseiten, von denen das System des Nutzers auf unsere Internetseite gelangt",
+                "Webseiten, die vom System des Nutzers über unsere Webseite aufgerufen werden",
+                "HTTP-Statuscode."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Sofern durch einzelne von uns eingesetzte Cookies auch personenbezogene Daten verarbeitet werden, erfolgt die Verarbeitung gemäß Art. 6 Abs. 1 lit. b DSGVO entweder zur Durchführung des Vertrages, gemäß Art. 6 Abs. 1 lit. a DSGVO im Falle einer erteilten Einwilligung oder gemäß Art. 6 Abs. 1 lit. f DSGVO zur Wahrung unserer berechtigten Interessen an der bestmöglichen Funktionalität der Website sowie einer kundenfreundlichen und effektiven Ausgestaltung des Seitenbesuchs."
+                "Die Daten werden ebenfalls in den Logfiles unseres Systems gespeichert. Eine Speicherung dieser Daten zusammen mit anderen personenbezogenen Daten des Nutzers findet nicht statt."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Rechtsgrundlage für die Datenverarbeitung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Rechtsgrundlage für die vorübergehende Speicherung der Daten und der Logfiles ist Art. 6 Abs. 1 lit. f) DSGVO."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Zweck der Datenverarbeitung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die vorübergehende Speicherung der IP-Adresse durch das System ist notwendig, um eine Auslieferung der Webseite an den Rechner des Nutzers zu ermöglichen. Hierfür muss die IP-Adresse des Nutzers für die Dauer der Sitzung gespeichert bleiben."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und einzeln über deren Annahme entscheiden oder die Annahme von Cookies für bestimmte Fälle oder generell ausschließen können."
+                "Die Speicherung in Logfiles erfolgt, um die Funktionsfähigkeit der Webseite sicherzustellen. Zudem dienen uns die Daten zur Optimierung der Webseite und zur Sicherstellung der Sicherheit unserer informationstechnischen Systeme. Eine Auswertung der Daten zu Marketingzwecken findet in diesem Zusammenhang nicht statt."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Bitte beachten Sie, dass bei Nichtannahme von Cookies die Funktionalität unserer Website eingeschränkt sein kann."
+                "In diesen Zwecken liegt auch unser überwiegendes berechtigtes Interesse an der Datenverarbeitung nach Art. 6 Abs. 1 lit. f) DSGVO."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Dauer der Speicherung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die Daten werden gelöscht, sobald sie für die Erreichung des Zweckes ihrer Erhebung nicht mehr erforderlich sind. Im Falle der Erfassung der Daten zur Bereitstellung der Webseite ist dies der Fall, wenn die jeweilige Sitzung beendet ist."
+              ]
+            },
+            {
+              "type": "p",
+              "content": [
+                "Im Falle der Speicherung der Daten in Logfiles ist dies nach spätestens sieben Tagen der Fall. Eine darüberhinausgehende Speicherung ist möglich. In diesem Fall werden die IP-Adressen der Besucher der Webseite gelöscht oder verfremdet, sodass eine Zuordnung des aufrufenden Clients nicht mehr möglich ist."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Widerspruchs- und Beseitigungsmöglichkeit"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die Erfassung der Daten zur Bereitstellung der Webseite und die Speicherung der Daten in Logfiles ist für den Betrieb der Internetseite zwingend erforderlich. Es besteht folglich seitens des Besuchers der Webseite keine Widerspruchsmöglichkeit. Im Falle der Nichtbereitstellung wäre ein Aufruf unserer Webseite nicht möglich."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-4",
-          "title": "4) Kontaktaufnahme",
+          "title": "E-Mail-Kontakt",
           "blocks": [
             {
-              "type": "p",
-              "content": [
-                "Im Rahmen der Kontaktaufnahme mit uns (z.B. per Kontaktformular oder E-Mail) werden – ausschließlich zum Zweck der Bearbeitung und Beantwortung Ihres Anliegens und nur im dafür erforderlichen Umfang – personenbezogene Daten verarbeitet."
-              ]
+              "type": "h3",
+              "text": "Beschreibung und Umfang der Datenverarbeitung"
             },
             {
               "type": "p",
               "content": [
-                "Rechtsgrundlage für die Verarbeitung dieser Daten ist unser berechtigtes Interesse an der Beantwortung Ihres Anliegens gemäß Art. 6 Abs. 1 lit. f DSGVO. Zielt Ihre Kontaktierung auf einen Vertrag ab, so ist zusätzliche Rechtsgrundlage für die Verarbeitung Art. 6 Abs. 1 lit. b DSGVO. Ihre Daten werden gelöscht, wenn sich aus den Umständen entnehmen lässt, dass der betroffene Sachverhalt abschließend geklärt ist und sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+                "Eine Kontaktaufnahme mit uns ist über die angegebene E-Mail-Adresse möglich. Nimmt ein Besucher der Webseite diese Möglichkeit wahr, so werden die übermittelten Daten von uns gespeichert."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Rechtsgrundlage für die Datenverarbeitung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Rechtsgrundlage für die Verarbeitung der Daten, die im Zuge einer Übersendung einer E-Mail übermittelt werden, ist Art. 6 Abs. 1 lit. f) DSGVO. Zielt der E-Mail-Kontakt auf den Abschluss eines Vertrages ab, so ist zusätzliche Rechtsgrundlage für die Verarbeitung Art. 6 Abs. 1 lit. b) DSGVO."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Zweck der Datenverarbeitung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die Verarbeitung der in einer E-Mail übersandten Daten dient uns allein zur Bearbeitung der Kontaktanfrage. Hierin liegt auch unser überwiegendes berechtigtes Interesse an der Datenverarbeitung."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Dauer der Speicherung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die Daten werden gelöscht, sobald sie für die Erreichung des Zweckes ihrer Erhebung nicht mehr erforderlich sind. Für die personenbezogenen Daten, die per E-Mail übersandt wurden, ist dies dann der Fall, wenn die jeweilige Konversation mit dem Nutzer beendet ist. Beendet ist die Konversation dann, wenn sich aus den Umständen entnehmen lässt, dass der betroffene Sachverhalt abschließend geklärt ist."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Widerspruchsmöglichkeit"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Der Nutzer kann der Speicherung seiner personenbezogenen Daten jederzeit widersprechen. In einem solchen Fall kann die Konversation nicht fortgeführt werden. Der Nutzer kann der Verarbeitung seiner Daten per E-Mail oder auf postalischem Wege widersprechen. Alle personenbezogenen Daten, die im Zuge der Kontaktaufnahme gespeichert wurden, werden in diesem Fall gelöscht."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-5",
-          "title": "5) Datenverarbeitung bei Eröffnung eines Kundenkontos",
+          "title": "Datenweitergabe in Drittländer",
           "blocks": [
             {
               "type": "p",
               "content": [
-                "Gemäß Art. 6 Abs. 1 lit. b DSGVO werden personenbezogene Daten im jeweils erforderlichen Umfang weiterhin erhoben und verarbeitet, wenn Sie uns diese bei der Eröffnung eines Kundenkontos mitteilen. Welche Daten für die Kontoeröffnung erforderlich sind, entnehmen Sie der Eingabemaske des entsprechenden Formulars auf unserer Website."
+                "Auf unserer Webseite können unter anderem Tools von Unternehmen mit Sitz in sogenannten Drittländern (d.h., außerhalb der Europäischen Union (EU) und des Europäischen Wirtschaftsraums (EWR)) eingebunden sein. Wenn diese Tools aktiv sind, können Ihre personenbezogenen Daten an die Server der jeweiligen Unternehmen weitergegeben werden. Wir haben auf diese Datenverarbeitung keinen Einfluss."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Eine Löschung Ihres Kundenkontos ist jederzeit möglich und kann durch eine Nachricht an die o.g. Adresse des Verantwortlichen erfolgen. Nach Löschung Ihres Kundenkontos werden Ihre Daten gelöscht, sofern alle darüber geschlossenen Verträge vollständig abgewickelt sind, keine gesetzlichen Aufbewahrungsfristen entgegenstehen und unsererseits kein berechtigtes Interesse an der Weiterspeicherung fortbesteht."
+                "Sofern wir Daten in einem Drittland verarbeiten oder die Verarbeitung im Rahmen der Inanspruchnahme von Diensten Dritter oder der Offenlegung bzw. Übermittlung von Daten an andere Personen, Stellen oder Unternehmen stattfindet, erfolgt dies nur im Einklang mit den folgenden gesetzlichen Vorgaben gem. Art. 44 ff. DSGVO:"
+              ]
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Grundlage eines Angemessenheitsbeschlusses,",
+                "Interne Datenschutzvorschriften,",
+                "Genehmigte Verhaltensregeln,",
+                "Standarddatenschutzklauseln,",
+                "Genehmigter Zertifizierungs-Mechanismus gem. Art. 46 Abs. 2 lit. a) – f) DSGVO."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-6",
-          "title": "6) Nutzung von Kundendaten zur Direktwerbung",
+          "title": "Verwendung von Cookies",
           "blocks": [
             {
+              "type": "h3",
+              "text": "Beschreibung und Umfang der Datenverarbeitung"
+            },
+            {
               "type": "p",
-              "lead": "6.1",
               "content": [
-                "Anmeldung zu unserem E-Mail-Newsletter"
+                "Unsere Webseite verwendet Cookies. Bei Cookies handelt es sich um Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf Ihrem Computersystem gespeichert werden. Ruft ein Nutzer eine Webseite auf, so kann ein Cookie auf dem Betriebssystem des Nutzers gespeichert werden. Diese Cookies enthalten eine charakteristische Zeichenfolge, die eine eindeutige Identifizierung des Browsers beim erneuten Aufrufen der Webseite ermöglicht."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Wenn Sie sich zu unserem E-Mail Newsletter anmelden, übersenden wir Ihnen regelmäßig Informationen zu unseren Angeboten. Pflichtangabe für die Übersendung des Newsletters ist allein Ihre E-Mailadresse. Die Angabe weiterer Daten ist freiwillig und wird verwendet, um Sie persönlich ansprechen zu können. Für den Newsletter-Versand verwenden wir das sog. Double Opt-in Verfahren, mit dem sichergestellt wird, dass Sie Newsletter erst erhalten, wenn Sie uns durch Betätigung eines an die angegebene Mailadresse versandten Verifizierungslinks ausdrücklich Ihre Einwilligung in den Newsletterempfang bestätigt haben."
+                "Wir setzen Cookies ein, um unsere Webseite nutzerfreundlicher zu gestalten. Einige Elemente unserer Internetseite erfordern es, dass der aufrufende Browser auch nach einem Seitenwechsel identifiziert werden kann."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Mit der Aktivierung des Bestätigungslinks erteilen Sie uns Ihre Einwilligung für die Nutzung Ihrer personenbezogenen Daten gemäß Art. 6 Abs. 1 lit. a DSGVO. Hierbei speichern wir Ihre vom Internet Service-Provider (ISP) eingetragene IP-Adresse sowie das Datum und die Uhrzeit der Anmeldung, um einen möglichen Missbrauch Ihrer E-Mail- Adresse zu einem späteren Zeitpunkt nachvollziehen zu können. Die von uns bei der Anmeldung zum Newsletter erhobenen Daten werden streng zweckgebunden verwendet."
+                "Wir verwenden auf unserer Webseite darüber hinaus Cookies, die eine Analyse des Surfverhaltens der Nutzer ermöglichen. Die auf diese Weise erhobenen Daten der Nutzer werden durch technische Vorkehrungen pseudonymisiert. Daher ist eine Zuordnung der Daten zum aufrufenden Nutzer nicht mehr möglich. Die Daten werden nicht gemeinsam mit sonstigen personenbezogenen Daten der Nutzer gespeichert."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Rechtsgrundlage für die Datenverarbeitung"
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die Rechtsgrundlage für die Verarbeitung personenbezogener Daten unter Verwendung von technisch notwendigen Cookies ist Art. 6 Abs. 1 lit. f) DSGVO."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Sie können den Newsletter jederzeit über den dafür vorgesehenen Link im Newsletter oder durch entsprechende Nachricht an den eingangs genannten Verantwortlichen abbestellen. Nach erfolgter Abmeldung wird Ihre E-Mailadresse unverzüglich in unserem Newsletter-Verteiler gelöscht, soweit Sie nicht ausdrücklich in eine weitere Nutzung Ihrer Daten eingewilligt haben oder wir uns eine darüberhinausgehende Datenverwendung vorbehalten, die gesetzlich erlaubt ist und über die wir Sie in dieser Erklärung informieren."
+                "Soweit Cookies zur Analyse des Nutzerverhaltens gesetzt werden, erfolgt dies auf Grundlage einer Einwilligung gemäß Art. 6 Abs. 1 lit. a) DSGVO."
               ]
             },
             {
-              "type": "p",
-              "lead": "6.2",
-              "content": [
-                "Versand des E-Mail-Newsletters an Bestandskunden"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wenn Sie uns Ihre E-Mailadresse beim Kauf von Waren bzw. Dienstleistungen zur Verfügung gestellt haben, behalten wir uns vor, Ihnen regelmäßig Angebote zu ähnlichen Waren bzw. Dienstleistungen, wie den bereits gekauften, aus unserem Sortiment per E-Mail zuzusenden. Hierfür müssen wir gemäß § 7 Abs. 3 UWG keine gesonderte Einwilligung von Ihnen einholen. Die Datenverarbeitung erfolgt insoweit allein auf Basis unseres berechtigten Interesses an personalisierter Direktwerbung gemäß Art. 6 Abs. 1 lit. f DSGVO. Haben Sie der Nutzung Ihrer E-Mailadresse zu diesem Zweck anfänglich widersprochen, findet ein Mailversand unsererseits nicht statt."
-              ]
+              "type": "h3",
+              "text": "Zweck der Datenverarbeitung"
             },
             {
               "type": "p",
               "content": [
-                "Sie sind berechtigt, der Nutzung Ihrer E-Mailadresse zu dem vorbezeichneten Werbezweck jederzeit mit Wirkung für die Zukunft durch eine Mitteilung an den zu Beginn genannten Verantwortlichen zu widersprechen. Hierfür fallen für Sie lediglich Übermittlungskosten nach den Basistarifen an. Nach Eingang Ihres Widerspruchs wird die Nutzung Ihrer E-Mailadresse zu Werbezwecken unverzüglich eingestellt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "6.3",
-              "content": [
-                "Warenkorb-Erinnerungen per E-Mail"
+                "Der Zweck der Verwendung technisch notwendiger Cookies ist, die Nutzung von Webseiten für die Nutzer zu vereinfachen. Einige Funktionen unserer Internetseite können ohne den Einsatz von Cookies nicht angeboten werden. Für diese ist es erforderlich, dass der Browser auch nach einem Seitenwechsel wiedererkannt wird. Als Webseitenbetreiber haben wir ein berechtigtes Interesse an der Speicherung von Cookies zur technisch fehlerfreien und optimierten Bereitstellung unserer Dienste."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Im Falle des Abbruchs Ihres Einkaufs bei uns vor Abschluss der Bestellung haben Sie die Möglichkeit, per E-Mail einmalig an den Inhalt Ihres virtuellen Warenkorbs erinnert zu werden."
+                "Die durch technisch notwendige Cookies erhobenen Nutzerdaten werden nicht zur Erstellung von Nutzerprofilen verwendet."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Pflichtangabe für die Übersendung dieser Erinnerung ist allein Ihre E-Mailadresse. Die Angabe weiterer Daten ist freiwillig und wird ggf. verwendet, um Sie persönlich ansprechen zu können. Für den Mailversand verwenden wir das sog. Double Opt-in Verfahren, mit dem sichergestellt wird, dass Sie eine Benachrichtigung erst erhalten, wenn Sie uns durch Betätigung eines an die angegebene Mailadresse versandten Verifizierungslinks ausdrücklich Ihre diesbezügliche Einwilligung bestätigt haben."
+                "Die Verwendung der Analyse-Cookies erfolgt zu dem Zweck, die Qualität unserer Webseite und ihre Inhalte zu verbessern. Durch die Analyse-Cookies erfahren wir, wie die Webseite genutzt wird und können so unser Angebot stetig optimieren."
               ]
+            },
+            {
+              "type": "h3",
+              "text": "Dauer der Speicherung, Widerspruchs- und Beseitigungsmöglichkeit"
             },
             {
               "type": "p",
               "content": [
-                "Mit der Aktivierung des Bestätigungslinks erteilen Sie uns Ihre Einwilligung für die Nutzung Ihrer personenbezogenen Daten gemäß Art. 6 Abs. 1 lit. a DSGVO für die Versendung einer Warenkorb-Erinnerung. Hierbei speichern wir Ihre vom Internet Service-Provider (ISP) eingetragene IP-Adresse sowie das Datum und die Uhrzeit der Anmeldung, um einen möglichen Missbrauch Ihrer E-Mail- Adresse zu einem späteren Zeitpunkt nachvollziehen zu können. Die von uns bei der Anmeldung zu unserem E-Mail-Benachrichtigungsdienst erhobenen Daten werden streng zweckgebunden verwendet."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Sie können die Warenkorb-Erinnerungen jederzeit durch entsprechende Nachricht an den eingangs genannten Verantwortlichen abbestellen. Nach erfolgter Abmeldung wird Ihre E-Mailadresse unverzüglich aus unserem hierfür eingerichteten Verteiler gelöscht, soweit Sie nicht ausdrücklich in eine weitere Nutzung Ihrer Daten eingewilligt haben oder wir uns eine darüber hinausgehende Datenverwendung vorbehalten, die gesetzlich erlaubt ist und über die wir Sie in dieser Erklärung informieren."
+                "Cookies werden auf dem Gerät des Nutzers gespeichert und von diesem an unserer Seite übermittelt. Daher haben Sie als Nutzer auch die volle Kontrolle über die Verwendung von Cookies. Durch eine Änderung der Einstellungen in Ihrem Internetbrowser können Sie die Übertragung von Cookies deaktivieren oder einschränken. Bereits gespeicherte Cookies können jederzeit gelöscht werden. Dies kann auch automatisiert erfolgen. Werden Cookies für unsere Webseite deaktiviert, können möglicherweise nicht mehr alle Funktionen der Webseite vollumfänglich genutzt werden."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-7",
-          "title": "7) Datenverarbeitung zur Bestellabwicklung",
+          "title": "Cookie-Einwilligung",
           "blocks": [
             {
+              "type": "h3",
+              "text": "Real Cookie Banner"
+            },
+            {
               "type": "p",
-              "lead": "7.1",
+              "lead": "Beschreibung und Zweck",
+              "content": []
+            },
+            {
+              "type": "p",
               "content": [
-                "Soweit für die Vertragsabwicklung zu Liefer- und Zahlungszwecken erforderlich, werden die von uns erhobenen personenbezogenen Daten gemäß Art. 6 Abs. 1 lit. b DSGVO an das beauftragte Transportunternehmen und das beauftragte Kreditinstitut weitergegeben."
+                "Unsere Webseite nutzt die Cookie-Consent-Technologie „Real Cookie Banner“, um Ihre Einwilligung zur Speicherung bestimmter Cookies in Ihrem Browser einzuholen und diese datenschutzkonform zu dokumentieren."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Sofern wir Ihnen auf Grundlage eines entsprechenden Vertrages Aktualisierungen für Waren mit digitalen Elementen oder für digitale Produkte schulden, verarbeiten wir die von Ihnen bei der Bestellung übermittelten Kontaktdaten, um Sie im Rahmen unserer gesetzlichen Informationspflichten gemäß Art. 6 Abs. 1 lit. c DSGVO persönlich zu informieren. Ihre Kontaktdaten werden hierbei streng zweckgebunden für Mitteilungen über von uns geschuldete Aktualisierungen verwendet und zu diesem Zweck durch uns nur insoweit verarbeitet, wie dies für die jeweilige Information erforderlich ist."
+                "Wenn Sie unsere Webseite besuchen, wird Ihnen ein Banner angezeigt, in dem Sie verschiedene Cookies aktiv auswählen und damit die Einwilligung in die Nutzung erteilen können. Damit das Cookie-Consent-Tool Ihren Aufruf Ihnen als Nutzer zuordnen kann und die von Ihnen getroffenen Einwilligungseinstellungen individuell erfassen, protokollieren und für eine Sitzungsdauer speichern kann, werden beim Aufruf unserer Webseite durch das Cookie-Consent-Tool bestimmte Nutzerinformationen (einschließlich der IP-Adresse) erhoben und gespeichert."
               ]
             },
             {
               "type": "p",
-              "content": [
-                "Zur Abwicklung Ihrer Bestellung arbeiten wir ferner mit dem / den nachstehenden Dienstleister(n) zusammen, die uns ganz oder teilweise bei der Durchführung geschlossener Verträge unterstützen. An diese Dienstleister werden nach Maßgabe der folgenden Informationen gewisse personenbezogene Daten übermittelt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "7.2",
-              "content": [
-                "PlentyONE"
-              ]
+              "lead": "Rechtsgrundlage",
+              "content": []
             },
             {
               "type": "p",
               "content": [
-                "Für die Bestellabwicklung nutzen wir den folgenden Anbieter: PlentyONE GmbH, Johanna-Waescher-Straße 7, 34131 Kassel, Deutschland"
+                "Die Rechtsgrundlage für die Verarbeitung Ihrer personenbezogenen Daten ist Art. 6 Abs. 1 lit. c) DSGVO."
               ]
             },
             {
               "type": "p",
-              "content": [
-                "Name, Anschrift sowie gegebenenfalls weitere personenbezogene Daten werden gemäß Art. 6 Abs. 1 lit. b DSGVO ausschließlich zum Zwecke der Abwicklung der Online-Bestellung an den Anbieter weitergegeben. Die Weitergabe Ihrer Daten erfolgt hierbei nur, soweit dies für die Abwicklung der Bestellung tatsächlich erforderlich ist."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "7.3",
-              "content": [
-                "Weitergabe personenbezogener Daten an Versanddienstleister"
-              ]
+              "lead": "Empfänger",
+              "content": []
             },
             {
               "type": "p",
               "content": [
-                "– DHL"
+                "Der Empfänger Ihrer personenbezogenen Daten ist die devowl.io GmbH, Tannet 12, 94539 Grafling, Deutschland."
               ]
             },
             {
               "type": "p",
-              "content": [
-                "Als Transportdienstleister nutzen wir den nachstehenden Anbieter: DHL Paket GmbH, Sträßchensweg 10, 53113 Bonn, Deutschland"
-              ]
+              "lead": "Übermittlung in Drittländer",
+              "content": []
             },
             {
               "type": "p",
               "content": [
-                "Wir geben Ihre E-Mail-Adresse und/oder Telefonnummer gemäß Art. 6 Abs. 1 lit. a DSGVO vor der Zustellung der Ware zum Zweck der Abstimmung eines Liefertermins bzw. zur Lieferankündigung an den Anbieter weiter, sofern Sie hierfür im Bestellprozess Ihre ausdrückliche Einwilligung erteilt haben. Anderenfalls geben wir zum Zwecke der Zustellung gemäß Art. 6 Abs. 1 lit. b DSGVO nur den Namen des Empfängers und die Lieferadresse an den Anbieter weiter. Die Weitergabe erfolgt nur, soweit dies für die Warenlieferung erforderlich ist. In diesem Fall ist eine vorherige Abstimmung des Liefertermins mit dem Anbieter bzw. die Lieferankündigung nicht möglich."
+                "Es findet keine Datenübermittlung in ein Drittland statt."
               ]
             },
             {
               "type": "p",
+              "lead": "Dauer der Datenspeicherung",
+              "content": []
+            },
+            {
+              "type": "p",
               "content": [
-                "Die Einwilligung kann jederzeit mit Wirkung für die Zukunft gegenüber dem oben bezeichneten Verantwortlichen oder gegenüber dem Anbieter widerrufen werden.",
+                "Die Daten werden gelöscht, sobald sie für die Erreichung des Zweckes ihrer Erhebung nicht mehr erforderlich sind. Darüber hinaus werden die Daten gelöscht, wenn Sie Ihr Recht auf Löschung i. S. d. Art. 17 Abs. 1 DSGVO geltend machen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Vertragliche und gesetzliche Pflicht",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Es besteht eine gesetzliche Pflicht zur Bereitstellung Ihrer personenbezogenen Daten. Diese ergibt sich aus Art. 5 Abs. 2 DSGVO."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Weitere Datenschutzhinweise",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Weitere Informationen zum Datenschutz finden Sie hier: ",
                 {
-                  "type": "br"
+                  "type": "link",
+                  "href": "https://devowl.io/de/datenschutzerklaerung/",
+                  "label": "https://devowl.io/de/datenschutzerklaerung/"
                 },
-                "– DPD"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Als Transportdienstleister nutzen wir den nachstehenden Anbieter: DPD Deutschland GmbH, Wailandtstraße 1, 63741 Aschaffenburg, Deutschland"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wir geben Ihre E-Mail-Adresse und/oder Telefonnummer gemäß Art. 6 Abs. 1 lit. a DSGVO vor der Zustellung der Ware zum Zweck der Abstimmung eines Liefertermins bzw. zur Lieferankündigung an den Anbieter weiter, sofern Sie hierfür im Bestellprozess Ihre ausdrückliche Einwilligung erteilt haben. Anderenfalls geben wir zum Zwecke der Zustellung gemäß Art. 6 Abs. 1 lit. b DSGVO nur den Namen des Empfängers und die Lieferadresse an den Anbieter weiter. Die Weitergabe erfolgt nur, soweit dies für die Warenlieferung erforderlich ist. In diesem Fall ist eine vorherige Abstimmung des Liefertermins mit dem Anbieter bzw. die Lieferankündigung nicht möglich."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die Einwilligung kann jederzeit mit Wirkung für die Zukunft gegenüber dem oben bezeichneten Verantwortlichen oder gegenüber dem Anbieter widerrufen werden.",
-                {
-                  "type": "br"
-                },
-                "– UPS"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Als Transportdienstleister nutzen wir den nachstehenden Anbieter: United Parcel Service Deutschland Inc. & Co. OHG, Görlitzer Straße 1, 41460 Neuss, Deutschland"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wir geben Ihre E-Mail-Adresse und/oder Telefonnummer gemäß Art. 6 Abs. 1 lit. a DSGVO vor der Zustellung der Ware zum Zweck der Abstimmung eines Liefertermins bzw. zur Lieferankündigung an den Anbieter weiter, sofern Sie hierfür im Bestellprozess Ihre ausdrückliche Einwilligung erteilt haben. Anderenfalls geben wir zum Zwecke der Zustellung gemäß Art. 6 Abs. 1 lit. b DSGVO nur den Namen des Empfängers und die Lieferadresse an den Anbieter weiter. Die Weitergabe erfolgt nur, soweit dies für die Warenlieferung erforderlich ist. In diesem Fall ist eine vorherige Abstimmung des Liefertermins mit dem Anbieter bzw. die Lieferankündigung nicht möglich."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die Einwilligung kann jederzeit mit Wirkung für die Zukunft gegenüber dem oben bezeichneten Verantwortlichen oder gegenüber dem Anbieter widerrufen werden."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "7.4",
-              "content": [
-                "Verwendung von Paymentdienstleistern (Zahlungsdiensten)"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "– Mollie"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Auf dieser Website stehen eine oder mehrere Online-Zahlungsarten des folgenden Anbieters zur Verfügung: Mollie B.V., Keizersgracht 313, 1016 EE Amsterdam, Niederlande"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Bei Auswahl einer Zahlungsart des Anbieters, bei der Sie in Vorleistung gehen (etwa Kreditkartenzahlung), werden an diesen Ihre im Rahmen des Bestellvorgangs mitgeteilten Zahlungsdaten (darunter Name, Anschrift, Bank- und Zahlkarteninformationen, Währung und Transaktionsnummer) sowie Informationen über den Inhalt Ihrer Bestellung gemäß Art. 6 Abs. 1 lit. b DSGVO weitergegeben. Die Weitergabe Ihrer Daten erfolgt in diesem Falle ausschließlich zum Zweck der Zahlungsabwicklung mit dem Anbieter und nur insoweit, als sie hierfür erforderlich ist."
+                "."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-8",
-          "title": "8) Online-Marketing",
+          "title": "Eingesetzte Cookies, Dienste und weitere Funktionen der Webseite",
           "blocks": [
             {
+              "type": "h3",
+              "text": "Vimeo"
+            },
+            {
               "type": "p",
-              "content": [
-                "Google AdSense"
-              ]
+              "lead": "Beschreibung und Zweck",
+              "content": []
             },
             {
               "type": "p",
               "content": [
-                "Diese Website benutzt Google AdSense, einen Webanzeigendienst Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland (\"Google\"). Google AdSense verwendet sog. Cookies, also Textdateien, die auf Ihrem Computer gespeichert werden und die eine Analyse der Benutzung der Website durch Sie ermöglichen. Darüber hinaus verwendet Google AdSense zur Sammlung von Informationen auch sog. \"Web-Beacons\" (kleine unsichtbare Grafiken), durch deren Verwendung einfache Aktionen wie der Besucherverkehr auf der Website aufgezeichnet, gesammelt und ausgewertet werden können. Die durch das Cookie und/ oder Web-Beacon erzeugten Informationen (einschließlich Ihrer IP-Adresse) über Ihre Benutzung dieser Website werden in der Regel an einen Server von Google übertragen und dort gespeichert. Hierbei kann es auch zu einer Übermittlung an die Server der Google LLC. in den USA kommen."
+                "Wir nutzen für die Einbindung von Videos u.a. den Anbieter Vimeo. Vimeo wird betrieben von Vimeo LLC mit Hauptsitz in 555 West 18th Street, New York, New York 10011. Auf einigen unserer Internetseiten verwenden wir Plugins des Anbieters Vimeo. Wenn Sie die mit einem solchen Plugin versehenen Internetseiten unserer Internetpräsenz aufrufen wird eine Verbindung zu den Vimeo-Servern hergestellt und dabei das Plugin dargestellt. Hierdurch wird an den Vimeo-Server übermittelt, welche unserer Internetseiten Sie besucht haben. Sind Sie dabei als Mitglied bei Vimeo eingeloggt, ordnet Vimeo diese Information Ihrem persönlichen Benutzerkonto zu. Bei Nutzung des Plugins wie z. B. Anklicken des Start-Buttons eines Videos wird diese Information ebenfalls Ihrem Benutzerkonto zugeordnet. Sie können diese Zuordnung verhindern, indem Sie sich vor der Nutzung unserer Internetseite aus Ihrem Vimeo-Benutzerkonto abmelden und die entsprechenden Cookies von Vimeo löschen."
               ]
             },
             {
               "type": "p",
-              "content": [
-                "Google benutzt die so erhaltenen Informationen, um eine Auswertung Ihres Nutzungsverhaltens im Hinblick auf die AdSense-Anzeigen durchzuführen. Die im Rahmen von Google AdSense von Ihrem Browser übermittelte IP-Adresse wird nicht mit anderen Daten von Google zusammengeführt. Die von Google erhobenen Informationen werden unter Umständen an Dritte übertragen, sofern dies gesetzlich vorgeschrieben ist und/ oder soweit Dritte diese Daten im Auftrag von Google verarbeiten.",
-                {
-                  "type": "br"
-                },
-                "Alle oben beschriebenen Verarbeitungen, insbesondere Auslesen von Informationen auf dem verwendeten Endgerät über Cookies und/oder Web-Beacons, werden nur dann vollzogen, wenn Sie uns gemäß Art. 6 Abs. 1 lit. a DSGVO dazu Ihre ausdrückliche Einwilligung erteilt haben. Ohne diese Einwilligungserteilung unterbleibt der Einsatz von Google AdSense während Ihres Seitenbesuchs."
-              ]
+              "lead": "Rechtsgrundlage",
+              "content": []
             },
             {
               "type": "p",
               "content": [
-                "Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie diesen Dienst in dem auf der Webseite bereitgestellten „Cookie-Consent-Tool“ deaktivieren."
+                "Die Rechtsgrundlage der Verarbeitung Ihrer personenbezogenen Daten ist Art. 6 Abs. 1 lit. a) DSGVO."
               ]
             },
             {
               "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
-              ]
+              "lead": "Empfänger",
+              "content": []
             },
             {
               "type": "p",
               "content": [
-                "Weitere Hinweise zu den Datenschutzbestimmungen von Google sind hier einsehbar: ",
+                "Der Empfänger Ihrer personenbezogenen Daten ist Vimeo LLC mit Hauptsitz in 555 West 18th Street, New York, New York 10011."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Übermittlung in Drittländer",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die personenbezogenen Daten werden in die Vereinigten Staaten übermittelt. Die Übermittlung erfolgt vorbehaltlich geeigneter Garantien gem. Art. 46 DSGVO. Darüber hinaus sind wir uns unserer Verantwortung bewusst und ergreifen, soweit erforderlich, zum Schutz der Rechte und Freiheiten natürlicher Personen weitere Maßnahmen, die den Schutz der personenbezogenen Daten sicherstellen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Dauer der Datenspeicherung",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Die Daten werden gelöscht, sobald sie für die Erreichung des Zweckes ihrer Erhebung nicht mehr erforderlich sind. Darüber hinaus werden die Daten gelöscht, wenn Sie Ihr Recht auf Löschung i. S. d. Art. 17 Abs. 1 DSGVO geltend machen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Widerruf",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Ihnen steht das Recht zu, Ihre erteilte Einwilligung jederzeit zu widerrufen, vgl. Art. 7 Abs. 3 S. 1 DSGVO. Dies kann formlos und ohne die Angabe von Gründen geschehen und erfolgt mit Wirkung für die Zukunft. Durch den Widerruf der Einwilligung wird die Rechtmäßigkeit, der bis zum Widerruf erfolgten Verarbeitung nicht berührt. Weitere Informationen hierzu finden Sie weiter oben in unserer Datenschutzerklärung unter „Rechte der betroffenen Personen”."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Vertragliche und gesetzliche Pflicht",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Es besteht keine vertragliche oder gesetzliche Pflicht, Ihre personenbezogenen Daten bereitzustellen. Die Nichtbereitstellung hätte jedoch unter Umständen zur Folge, dass Sie unsere Webseite nicht bzw. nicht vollumfänglich nutzen können."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Weitere Datenschutzhinweise",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Weitere Informationen zur Verarbeitung Ihrer personenbezogenen Daten finden Sie hier: ",
                 {
                   "type": "link",
-                  "href": "https://business.safety.google/intl/de/privacy/",
-                  "label": "https://business.safety.google/intl/de/privacy/"
+                  "href": "https://vimeo.com/privacy",
+                  "label": "https://vimeo.com/privacy"
                 },
-                " und ",
-                {
-                  "type": "link",
-                  "href": "https://www.google.de/policies/privacy/",
-                  "label": "https://www.google.de/policies/privacy/"
-                }
+                "."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-9",
-          "title": "9) Webanalysedienste",
+          "title": "Bestellungen im Online-Shop",
           "blocks": [
             {
               "type": "p",
               "content": [
-                "Google Analytics 4"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Diese Website benutzt Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland (\"Google\"), der eine Analyse Ihrer Benutzung unserer Website ermöglicht."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Standardmäßig werden beim Besuch der Website durch Google Analytics 4 Cookies gesetzt, die als kleine Textbausteine auf Ihrem Endgerät abgelegt werden und bestimmte Informationen erheben. Zum Umfang dieser Informationen gehört auch Ihre IP-Adresse, die allerdings von Google um die letzten Ziffern gekürzt wird, um eine direkte Personenbeziehbarkeit auszuschließen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die Informationen werden an Server von Google übertragen und dort weiterverarbeitet. Dabei sind auch Übermittlungen an Google LLC mit Sitz in den USA möglich."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Google nutzt die erhobenen Informationen in unserem Auftrag, um Ihre Nutzung der Website auszuwerten, Reports über die Websiteaktivitäten für uns zusammenzustellen und um weitere mit der Websitenutzung und der Internetnutzung verbundene Dienstleistungen zu erbringen. Die im Rahmen von Google Analytics von Ihrem Browser übermittelte und gekürzte IP-Adresse wird nicht mit anderen Daten von Google zusammengeführt. Die im Rahmen der Nutzung von Google Analytics 4 erhobenen Daten werden für die Dauer von zwei Monaten gespeichert und anschließend gelöscht."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Alle vorstehend beschriebenen Verarbeitungen, insbesondere das Setzen von Cookies auf dem verwendeten Endgerät, erfolgen nur, wenn Sie uns hierfür Ihre ausdrückliche Einwilligung gem. Art. 6 Abs. 1 lit. a DSGVO erteilt haben.",
-                {
-                  "type": "br"
-                },
-                "Ohne Ihre Einwilligung unterbleibt der Einsatz von Google Analytics 4 während Ihres Seitenbesuchs. Sie können Ihre erteilte Einwilligung mit Wirkung für die Zukunft jederzeit widerrufen. Um Ihr Widerrufsrecht auszuüben, deaktivieren Sie bitte diesen Dienst über das auf der Website bereitgestellte „Cookie-Consent-Tool“."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wir haben mit Google einen Auftragsverarbeitungsvertrag geschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Weitere rechtliche Hinweise zu Google Analytics 4 finden Sie unter ",
+                "Sie können über unsere Webseite Waren aus unserem Online-Shop kaufen. Auch im Rahmen dieses Bestellvorgangs werden personenbezogene Daten erhoben. So ist es für den Vertragsabschluss erforderlich, dass Sie persönliche Daten angeben, die für die Abwicklung der Bestellung benötigt werden und ohne die ein Kauf im Online-Shop nicht erfolgen kann. Sie werden dabei auf die folgende Seite weitergeleitet: ",
                 {
                   "type": "link",
-                  "href": "https://business.safety.google/intl/de/privacy/",
-                  "label": "https://business.safety.google/intl/de/privacy/"
+                  "href": "https://www.crew-republic-shop.de/",
+                  "label": "https://www.crew-republic-shop.de/"
                 },
-                ", ",
-                {
-                  "type": "link",
-                  "href": "https://policies.google.com/privacy?hl=de&gl=de",
-                  "label": "https://policies.google.com/privacy?hl=de&gl=de"
-                },
-                " und unter ",
-                {
-                  "type": "link",
-                  "href": "https://policies.google.com/technologies/partner-sites",
-                  "label": "https://policies.google.com/technologies/partner-sites"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Demografische Merkmale",
-                {
-                  "type": "br"
-                },
-                "Google Analytics 4 nutzt die spezielle Funktion „demografische Merkmale“ und kann darüber Statistiken erstellen, die Aussagen über das Alter, Geschlecht und Interessen von Seitenbesuchern treffen. Dies geschieht durch die Analyse von Werbung und Informationen von Drittanbietern. Dadurch können Zielgruppen für Marketingaktivitäten identifiziert werden. Die gesammelten Daten können jedoch keiner bestimmten Person zugeordnet werden und werden nach einer Speicherung für die Dauer von zwei Monaten gelöscht."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Google Signals",
-                {
-                  "type": "br"
-                },
-                "Als Erweiterung zu Google Analytics 4 kann auf dieser Website Google Signals verwendet werden, um geräteübergreifende Berichte erstellen zu lassen. Wenn Sie personalisierte Anzeigen aktiviert haben und Ihre Geräte mit Ihrem Google-Konto verknüpft haben, kann Google vorbehaltlich Ihrer Einwilligung zur Nutzung von Google Analytics gem. Art. 6 Abs. 1 lit. a DSGVO Ihr Nutzungsverhalten geräteübergreifend analysieren und Datenbankmodelle, unter anderem zu geräteübergreifenden Conversions, erstellen. Wir erhalten keine personenbezogenen Daten von Google, sondern nur Statistiken. Wenn Sie die geräteübergreifende Analyse stoppen möchten, können Sie die Funktion \"Personalisierte Werbung\" in den Einstellungen Ihres Google-Kontos deaktivieren. Folgen Sie dazu den Anweisungen auf dieser Seite: ",
-                {
-                  "type": "link",
-                  "href": "https://support.google.com/My-Ad-Center-Help/answer/12155764?hl=de",
-                  "label": "https://support.google.com/My-Ad-Center-Help/answer/12155764?hl=de"
-                },
-                {
-                  "type": "br"
-                },
-                "Weitere Informationen zu Google Signals finden Sie unter folgendem Link: ",
-                {
-                  "type": "link",
-                  "href": "https://support.google.com/analytics/answer/7532985?hl=de",
-                  "label": "https://support.google.com/analytics/answer/7532985?hl=de"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "UserIDs",
-                {
-                  "type": "br"
-                },
-                "Als Erweiterung zu Google Analytics 4 kann auf dieser Website die Funktion \"UserIDs\" verwendet werden. Wenn Sie in die Nutzung von Google Analytics 4 gem. Art. 6 Abs. 1 lit. a DSGVO eingewilligt, ein Konto auf dieser Website eingerichtet haben und sich auf verschiedenen Geräten mit diesem Konto anmelden, können Ihre Aktivitäten, darunter auch Conversions, geräteübergreifend analysiert werden."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
+                ". Betreiber dieser Seite ist die Brausturm Bierverlag GmbH."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-10",
-          "title": "10) Retargeting/ Remarketing und Conversion-Tracking",
+          "title": "Bewerberdatenschutz",
           "blocks": [
             {
               "type": "p",
-              "lead": "10.1",
               "content": [
-                "Meta Pixel mit erweitertem Datenabgleich"
+                "Sollten Sie sich bei uns auf elektronischem Wege, also per E-Mail, bewerben, dann erheben und verarbeiten wir Ihre personenbezogenen Daten zum Zwecke der Abwicklung des Bewerbungsverfahrens und zur Durchführung vorvertraglicher Maßnahmen."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Innerhalb unseres Online-Angebots verwenden wir im Modus des erweiterten Datenabgleichs den Dienst \"Meta Pixel\" des folgenden Anbieters: Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland (\"Meta\")"
+                "Mit dem Absenden einer Bewerbung bekunden Sie Ihr Interesse, eine Beschäftigung bei uns aufnehmen zu wollen. Sie übermitteln uns in diesem Zusammenhang personenbezogene Daten, die wir ausschließlich zum Zwecke Ihrer Stellensuche/Bewerbung nutzen und speichern. Insbesondere werden dabei die folgenden Daten erhoben: Vor- und Nachname, E-Mail-Adresse, Telefonnummer, ggf. LinkedIn-Profil."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Klickt ein Nutzer auf eine von uns auf Facebook oder Instagram geschaltete Werbeanzeige, wird mithilfe von \"Meta Pixel\" die URL unserer verlinkten Seite um einen Parameter erweitert. Dieser URL-Parameter wird dann nach der Weiterleitung durch ein Cookie, das unsere verlinkte Seite selbst setzt, in den Browser des Nutzers eingetragen. Darüber hinaus erfasst dieses Cookie spezifische Kundendaten wie z.B. die E-Mail-Adresse, die wir auf unserer mit der Facebook- oder Instagram-Anzeige verknüpften Webseite bei Vorgängen wie Kaufabschlüssen, Kontoanmeldungen oder Registrierungen erheben (erweiterter Datenabgleich). Das Cookie wird dann ausgelesen und ermöglicht die Übermittlung der Daten einschließlich der spezifischen Kundendaten an Meta."
+                "Außerdem haben Sie die Möglichkeit, Dokumente wie ein Anschreiben, Ihren Lebenslauf und Zeugnisse hochzuladen oder zu übersenden. Darin befinden sich ggf. weitere personenbezogene Daten wie Geburtsdatum, Adresse etc."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Wir verwenden \"Meta Pixel\" mit erweitertem Datenabgleich, um unsere Werbeanzeigen (sog. \"Ads\") auf Facebook und/oder Instagram effektiver zu gestalten und sicherzustellen, dass sie den Interessen der Nutzer entsprechen oder bestimmte Merkmale aufweisen (z.B. Interessen an bestimmten Themen oder Produkten, die anhand der besuchten Webseiten ermittelt werden), die wir an Meta übermitteln (sog. \"Custom Audiences\")."
+                "Die Rechtsgrundlage für die Verarbeitung Ihrer Bewerberdaten ist Art. 6 Abs. 1 lit. b) DSGVO. Soweit im Rahmen des Bewerbungsverfahrens freiwillig besondere Kategorien von personenbezogenen Daten im Sinne des Art. 9 Abs. 1 DSGVO mitgeteilt werden, erfolgt deren Verarbeitung zusätzlich nach Art. 9 Abs. 2 lit. a) DSGVO (z.B. Gesundheitsdaten, wie z.B. Schwerbehinderteneigenschaft)."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Darüber hinaus analysieren wir die Wirksamkeit unserer Werbeanzeigen, indem wir verfolgen, ob Nutzer nach dem Anklicken einer Werbeanzeige auf unsere Webseite weitergeleitet wurden (Conversion). Im Vergleich zur Standardvariante von \"Meta Pixel\" hilft uns die Funktion des erweiterten Datenabgleichs, die Wirksamkeit unserer Werbekampagnen besser zu messen, indem mehr zugeordnete Conversions erfasst werden."
+                "Auf Ihre Daten haben nur autorisierte Mitarbeiter(innen) aus dem Personalbereich bzw. in das Bewerbungsverfahren involvierte Personen Zugriff."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Alle übermittelten Daten werden von Meta gespeichert und verarbeitet, so dass eine Zuordnung zum jeweiligen Nutzerprofil möglich ist und Meta die Daten für eigene Werbezwecke gemäß den Datenverwendungsrichtlinien von Meta (",
-                {
-                  "type": "link",
-                  "href": "https://www.facebook.com/about/privacy/",
-                  "label": "https://www.facebook.com/about/privacy/"
-                },
-                ") verwenden kann. Die Daten können es Meta sowie seinen Partnern ermöglichen, Anzeigen auf und außerhalb von Facebook zu schalten."
+                "Die Speicherung der personenbezogenen Daten erfolgt ausschließlich für den Zweck der Besetzung der vakanten Stelle, für die Sie sich beworben haben."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Alle oben beschriebenen Verarbeitungen, insbesondere das Setzen von Cookies für das Auslesen von Informationen auf dem verwendeten Endgerät, werden nur dann vollzogen, wenn Sie uns gemäß Art. 6 Abs. 1 lit. a DSGVO dazu Ihre ausdrückliche Einwilligung erteilt haben. Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie diesen Dienst in dem auf der Webseite bereitgestellten „Cookie-Consent-Tool“ deaktivieren."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wir haben mit dem Anbieter einen Auftragsverarbeitungsvertrag geschlossen, der den Schutz der Daten unserer Seitenbesucher sicherstellt und eine unberechtigte Weitergabe an Dritte untersagt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die durch Meta erzeugten Informationen werden in der Regel an einen Server von Meta übertragen und dort gespeichert; in diesem Zusammenhang kann es auch zu einer Übertragung an Server von Meta Platforms Inc. in den USA kommen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "10.2",
-              "content": [
-                "Google Ads Remarketing"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Diese Webseite nutzt Retargeting-Technologie des folgenden Anbieters: Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Zu diesem Zweck setzt Google ein Cookie im Browser Ihres Endgeräts, welches automatisch mittels einer pseudonymen Cookie-ID und auf Grundlage der von Ihnen besuchten Seiten eine interessensbasierte Werbung ermöglicht. Eine darüberhinausgehende Datenverarbeitung findet nur statt, sofern Sie gegenüber Google zugestimmt haben, dass Ihr Internet– und App-Browserverlauf von Google mit ihrem Google-Konto verknüpft wird und Informationen aus ihrem Google-Konto zum Personalisieren von Anzeigen verwendet werden, die sie im Web betrachten. Sind sie in diesem Fall während des Seitenbesuchs unserer Webseite bei Google eingeloggt, verwendet Google Ihre Daten zusammen mit Google Analytics-Daten, um Zielgruppenlisten für geräteübergreifendes Remarketing zu erstellen und zu definieren. Dazu werden Ihre personenbezogenen Daten von Google vorübergehend mit Google Analytics-Daten verknüpft, um Zielgruppen zu bilden. Im Rahmen der Nutzung von Google Ads Remarketing kann es auch zu einer Übermittlung von personenbezogenen Daten an die Server der Google LLC. in den USA kommen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Alle oben beschriebenen Verarbeitungen, insbesondere das Setzen von Cookies für das Auslesen von Informationen auf dem verwendeten Endgerät, werden nur dann vollzogen, wenn Sie uns gemäß Art. 6 Abs. 1 lit. a DSGVO dazu Ihre ausdrückliche Einwilligung erteilt haben. Ohne diese Einwilligungserteilung unterbleibt der Einsatz von Retargeting-Technologie während Ihres Seitenbesuchs."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Um Ihren Widerruf auszuüben, deaktivieren Sie diesen Dienst bitte in dem auf der Webseite bereitgestellten „Cookie-Consent-Tool“."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Details zu den durch Google angestoßenen Verarbeitungen und zum Umgang Googles mit Daten von Websites finden Sie hier: ",
-                {
-                  "type": "link",
-                  "href": "https://policies.google.com/technologies/partner-sites",
-                  "label": "https://policies.google.com/technologies/partner-sites"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Weitere Informationen zu den Datenschutzbestimmungen von Google finden sich hier: ",
-                {
-                  "type": "link",
-                  "href": "https://business.safety.google/intl/de/privacy/",
-                  "label": "https://business.safety.google/intl/de/privacy/"
-                },
-                " und ",
-                {
-                  "type": "link",
-                  "href": "https://www.google.de/policies/privacy/",
-                  "label": "https://www.google.de/policies/privacy/"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "10.3",
-              "content": [
-                "Google Ads Conversion-Tracking"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Diese Website nutzt das Online-Werbeprogramm \"Google Ads\" und im Rahmen von Google Ads das Conversion-Tracking der Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland („Google“)."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wir nutzen das Angebot von Google Ads, um mit Hilfe von Werbemitteln (sogenannten Google Adwords) auf externen Webseiten auf unsere attraktiven Angebote aufmerksam zu machen. Wir können in Bezug zu den Daten der Werbekampagnen ermitteln, wie erfolgreich die einzelnen Werbemaßnahmen sind. Wir verfolgen damit das Anliegen, Ihnen Werbung anzuzeigen, die für Sie von Interesse ist, unsere Website für Sie interessanter zu gestalten und eine faire Berechnung der anfallenden Werbekosten zu erreichen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Das Cookie für Conversion-Tracking wird gesetzt, wenn ein Nutzer auf eine von Google geschaltete Ads-Anzeige klickt. Bei Cookies handelt es sich um kleine Textdateien, die auf Ihrem Endgerät abgelegt werden. Diese Cookies verlieren in der Regel nach 30 Tagen ihre Gültigkeit und dienen nicht der persönlichen Identifizierung. Besucht der Nutzer bestimmte Seiten dieser Website und ist das Cookie noch nicht abgelaufen, können Google und wir erkennen, dass der Nutzer auf die Anzeige geklickt hat und zu dieser Seite weitergeleitet wurde. Jeder Google Ads-Kunde erhält ein anderes Cookie. Cookies können somit nicht über die Websites von Google Ads-Kunden nachverfolgt werden. Die mithilfe des Conversion-Cookies eingeholten Informationen dienen dazu, Conversion-Statistiken für Google Ads-Kunden zu erstellen, die sich für Conversion-Tracking entschieden haben. Die Kunden erfahren die Gesamtanzahl der Nutzer, die auf ihre Anzeige geklickt haben und zu einer mit einem Conversion-Tracking-Tag versehenen Seite weitergeleitet wurden. Sie erhalten jedoch keine Informationen, mit denen sich Nutzer persönlich identifizieren lassen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Im Rahmen der Nutzung von Google Ads kann es auch zu einer Übermittlung von personenbezogenen Daten an die Server der Google LLC. in den USA kommen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Details zu den durch Google Ads Conversion Tracking angestoßenen Verarbeitungen und zum Umgang Googles mit Daten von Websites finden Sie hier: ",
-                {
-                  "type": "link",
-                  "href": "https://policies.google.com/technologies/partner-sites",
-                  "label": "https://policies.google.com/technologies/partner-sites"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Alle oben beschriebenen Verarbeitungen, insbesondere das Setzen von Cookies für das Auslesen von Informationen auf dem verwendeten Endgerät, werden nur dann vollzogen, wenn Sie uns gemäß Art. 6 Abs. 1 lit. a DSGVO dazu Ihre ausdrückliche Einwilligung erteilt haben. Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie diesen Dienst in dem auf der Webseite bereitgestellten „Cookie-Consent-Tool“ deaktivieren."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Sie können dem Setzen von Cookies durch Google Ads Conversion-Tracking darüber hinaus dauerhaft widersprechen, indem Sie das unter folgendem Link verfügbare Browser-Plug-in von Google herunterladen und installieren:",
-                {
-                  "type": "br"
-                },
-                {
-                  "type": "link",
-                  "href": "https://support.google.com/My-Ad-Center-Help/answer/12155656?hl=de",
-                  "label": "https://support.google.com/My-Ad-Center-Help/answer/12155656?hl=de"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Um Nutzern, deren Daten wir im Rahmen von geschäftlichen oder geschäftsähnlichen Beziehungen erhalten haben, noch interessengerechter werblich anzusprechen, nutzen wir im Rahmen von Google Ads eine Funktion zum Kundenabgleich. Hierzu übermitteln wir eine oder mehrere Dateien mit aggregierten Kundendaten (vor allem Mailadressen und Telefonnummern) auf elektronischem Weg an Google. Google erhält hierbei keinen Zugriff auf Klardaten, sondern verschlüsselt die Informationen in den Kundendateien im Wege des Übermittlungsprozesses automatisch mittels eines speziellen Algorithmus. Die verschlüsselten Informationen können von Google sodann lediglich verwendet werden, um sie bestehenden Google-Konten zuzuordnen, die die Betroffenen eingerichtet haben. Dies ermöglicht ein Ausspielen von personalisierter Werbung über alle mit dem jeweiligen Google-Konto verknüpften Google-Dienste."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die Übermittlung von Kundendaten an Google erfolgt ausschließlich, wenn Sie uns hierzu eine ausdrückliche Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO erteilt haben. Diese Einwilligung können Sie uns gegenüber jederzeit mit Wirkung für die Zukunft widerrufen. Weitere Informationen zu den Datenschutzmaßnahmen von Google in Bezug auf die Kundenabgleichs-Funktion finden sich hier: ",
-                {
-                  "type": "link",
-                  "href": "https://support.google.com/google-ads/answer/6334160?hl=de&ref_topic=10550182",
-                  "label": "https://support.google.com/google-ads/answer/6334160?hl=de&ref_topic=10550182"
-                },
-                {
-                  "type": "br"
-                },
-                "Googles Datenschutzbestimmungen sind hier einsehbar: ",
-                {
-                  "type": "link",
-                  "href": "https://business.safety.google/intl/de/privacy/",
-                  "label": "https://business.safety.google/intl/de/privacy/"
-                },
-                " und ",
-                {
-                  "type": "link",
-                  "href": "https://www.google.de/policies/privacy/",
-                  "label": "https://www.google.de/policies/privacy/"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
+                "Ihre Daten werden über einen Zeitraum von 6 Monaten über die Beendigung des Bewerbungsverfahrens hinaus gespeichert. Dies erfolgt in der Regel zur Erfüllung von rechtlichen Verpflichtungen bzw. der Abwehr von etwaigen Ansprüchen aus gesetzlichen Vorschriften. Anschließend sind wir verpflichtet, Ihre Daten zu löschen. Eine Speicherung eines Teils der im Rahmen der Bewerbung übermittelten personenbezogenen Daten kann darüber hinaus für einen längeren Zeitraum erfolgen, soweit dies zur Abwehr etwaiger Ansprüche nach gesetzlichen Vorschriften erforderlich ist."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-11",
-          "title": "11) Seitenfunktionalitäten",
+          "title": "Integration zusätzlicher Dienste und Inhalte von Dritten",
           "blocks": [
             {
               "type": "p",
-              "lead": "11.1",
               "content": [
-                "Vimeo"
+                "Im Rahmen dieses Onlineangebots könnten Inhalte Dritter eingebunden werden, wie etwa Videos, Schriftarten oder Grafiken, die von anderen Webseiten stammen. Damit diese Inhalte angezeigt werden können, ist es erforderlich, dass die jeweiligen Anbieter dieser Inhalte (im Folgenden „Dritt-Anbieter“ genannt) die IP-Adresse der Nutzer erfassen. Ohne die IP-Adresse wäre eine Übermittlung der Inhalte an den Browser des Nutzers nicht möglich, da diese für die Darstellung notwendig ist. Wir sind bemüht, nur solche Inhalte zu integrieren, deren Anbieter die IP-Adresse ausschließlich zur Bereitstellung der Inhalte verwenden. Dennoch haben wir keinen Einfluss darauf, wenn Dritt-Anbieter die IP-Adresse beispielsweise für statistische Zwecke speichern. Sollte uns dies bekannt sein, informieren wir die Nutzer entsprechend. Durch diese Einbindungen möchten wir unser Onlineangebot bereitstellen und optimieren."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Diese Website nutzt Plugins zur Anzeige und Wiedergabe von Videos des folgenden Anbieters: Vimeo.com, Inc., 330 West 34th Street, 10th Floor, New York, NY 10001, USA"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wenn Sie eine Seite unseres Internetauftritts aufrufen, die ein solches Plugin enthält, stellt Ihr Browser eine direkte Verbindung zu den Servern des Anbieters her, um das Plugin zu laden. Hierbei werden bestimmte Informationen, einschließlich Ihrer IP-Adresse, an den Anbieter übermittelt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Wird die Wiedergabe eingebetteter Videos über das Plugin gestartet, setzt der Anbieter zudem Cookies ein, um Informationen über das Nutzerverhalten zu sammeln, Wiedergabestatistiken zu erstellen und missbräuchliches Verhalten zu unterbinden."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Sind Sie während Ihres Seitenbesuchs in einem Nutzerkonto beim Anbieter eingeloggt, werden Ihre Daten beim Klick auf ein Video direkt Ihrem Konto zugeordnet. Wenn Sie die Zuordnung zu Ihrem Konto nicht wünschen, müssen Sie sich vor Betätigung der Wiedergabeschaltfläche ausloggen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Alle vorgenannten Verarbeitungen, insbesondere das Setzen von Cookies für das Auslesen von Informationen auf dem verwendeten Endgerät, erfolgen nur, wenn Sie uns hierzu Ihre ausdrückliche Einwilligung gem. Art. 6 Abs. 1 lit. a DSGVO erteilt haben. Die erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie diesen Dienst über das auf der Webseite bereitgestellte „Cookie-Consent-Tool“ deaktivieren."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "11.2",
-              "content": [
-                "Google Maps"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Diese Webseite nutzt einen Online-Kartendienst des folgenden Anbieters: Google Maps (API) von Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland (“Google”)."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Google Maps ist ein Webdienst zur Darstellung von interaktiven (Land-)Karten, um geographische Informationen visuell darzustellen. Über die Nutzung dieses Dienstes wird Ihnen unser Standort angezeigt und eine etwaige Anfahrt erleichtert."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Bereits beim Aufrufen derjenigen Unterseiten, in die die Karte von Google Maps eingebunden ist, werden Informationen über Ihre Nutzung unserer Website (wie z.B. Ihre IP-Adresse) an Server von Google übertragen und dort gespeichert, hierbei kann es auch zu einer Übermittlung an die Server der Google LLC. in den USA kommen. Dies erfolgt unabhängig davon, ob Google ein Nutzerkonto bereitstellt, über das Sie eingeloggt sind oder ob ein Nutzerkonto besteht. Wenn Sie bei Google eingeloggt sind, werden Ihre Daten direkt Ihrem Konto zugeordnet. Wenn Sie die Zuordnung mit Ihrem Profil bei Google nicht wünschen, müssen Sie sich vor Aktivierung des Buttons ausloggen. Google speichert Ihre Daten (selbst für nicht eingeloggte Nutzer) als Nutzungsprofile und wertet diese aus."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die Erhebung, Speicherung und die Auswertung erfolgen gemäß Art. 6 Abs. 1 lit. f DSGVO auf Basis des berechtigten Interesses von Google an der Einblendung personalisierter Werbung, Marktforschung und/oder der bedarfsgerechten Gestaltung von Google-Websites. Ihnen steht ein Widerspruchsrecht gegen die Bildung dieser Nutzerprofile zu, wobei Sie sich für dessen Ausübung an Google wenden müssen. Wenn Sie mit der künftigen Übermittlung Ihrer Daten an Google im Rahmen der Nutzung von Google Maps nicht einverstanden sind, besteht auch die Möglichkeit, den Webdienst von Google Maps vollständig zu deaktivieren, indem Sie die Anwendung JavaScript in Ihrem Browser ausschalten. Google Maps und damit auch die Kartenanzeige auf dieser Internetseite kann dann nicht genutzt werden."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Soweit rechtlich erforderlich, haben wir zur vorstehend dargestellten Verarbeitung Ihrer Daten Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO eingeholt. Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Um Ihren Widerruf auszuüben, befolgen Sie bitte die vorstehend geschilderte Möglichkeit zur Vornahme eines Widerspruchs."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Weitere Hinweise zu den Datenschutzbestimmungen von Google finden sich hier: ",
-                {
-                  "type": "link",
-                  "href": "https://business.safety.google/intl/de/privacy/",
-                  "label": "https://business.safety.google/intl/de/privacy/"
-                }
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "11.3",
-              "content": [
-                "Google Web Fonts"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten sogenannte Web Fonts des folgenden Anbieters: Google Ireland Limited, Gordon House, 4 Barrow St, Dublin, D04 E5W5, Irland"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Beim Aufruf einer Seite lädt Ihr Browser die benötigten Web Fonts in ihren Browser-Cache, um Texte und Schriftarten korrekt anzuzeigen und stellt eine direkte Verbindung zu den Servern des Anbieters her. Hierbei werden bestimmte Browserinformationen, einschließlich Ihrer IP-Adresse, an den Anbieter übermittelt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Daten können zudem übermittelt werden an: Google LLC, USA"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Die Verarbeitung von personenbezogenen Daten im Zuge der Verbindungsaufnahme mit dem Anbieter der Schriftarten wird nur dann vollzogen, wenn Sie uns gemäß Art. 6 Abs. 1 lit. a DSGVO dazu Ihre ausdrückliche Einwilligung erteilt haben. Sie können Ihre erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie diesen Dienst über das auf der Webseite bereitgestellte „Cookie-Consent-Tool“ deaktivieren. Falls Ihr Browser keine Web Fonts unterstützt, wird eine Standardschrift von Ihrem Computer genutzt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Für Datenübermittlungen in die USA hat sich der Anbieter dem EU-US-Datenschutzrahmen (EU-US Data Privacy Framework) angeschlossen, das auf Basis eines Angemessenheitsbeschlusses der Europäischen Kommission die Einhaltung des europäischen Datenschutzniveaus sicherstellt."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Weitere Hinweise zu den Datenschutzbestimmungen von Google finden sich hier: ",
-                {
-                  "type": "link",
-                  "href": "https://business.safety.google/intl/de/privacy/",
-                  "label": "https://business.safety.google/intl/de/privacy/"
-                }
+                "Die Rechtsgrundlage für die Einbindung weiterer Dienste und Inhalte Dritter ist Art. 6 Abs. 1 lit. f) DSGVO. Unser überwiegendes berechtigtes Interesse besteht in der bestmöglichen Darstellung unserer Online-Präsenz sowie in einer nutzerfreundlichen und wirtschaftlich effizienten Bereitstellung unserer Leistungen. Bitte überprüfen Sie die jeweiligen Datenschutzbedingungen, bevor Sie personenbezogene Daten an diese Webseiten übermitteln."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-12",
-          "title": "12) Rechte des Betroffenen",
+          "title": "Weitere Datenempfänger",
           "blocks": [
             {
               "type": "p",
-              "lead": "12.1",
               "content": [
-                "Das geltende Datenschutzrecht gewährt Ihnen gegenüber dem Verantwortlichen hinsichtlich der Verarbeitung Ihrer personenbezogenen Daten die nachstehenden Betroffenenrechte (Auskunfts- und Interventionsrechte), wobei für die jeweiligen Ausübungsvoraussetzungen auf die angeführte Rechtsgrundlage verwiesen wird:"
+                "Sofern die gesetzlichen Vorgaben erfüllt sind (z.B. Ihre Einwilligung vorliegt), teilen wir Ihre personenbezogenen Daten ggf. anderen Empfängern mit, die für uns Dienstleistungen erbringen. Unter Berücksichtigung des Grundsatzes der Datensparsamkeit beschränken die Weitergabe Ihrer personenbezogenen Daten dabei auf das notwendige Maß. Die eingesetzten Dienstleister erhalten Ihre personenbezogenen Daten als Auftragsverarbeiter (Auftragsverarbeitungsvertrag gem. Art. 28 DSGVO) oder auch als eigenständige Datenverarbeiter. Folgende Kategorien von Dienstleistern bzw. Datenempfängern können Ihre Daten erhalten:"
               ]
             },
             {
               "type": "ul",
               "items": [
-                "Auskunftsrecht gemäß Art. 15 DSGVO;",
-                "Recht auf Berichtigung gemäß Art. 16 DSGVO;",
-                "Recht auf Löschung gemäß Art. 17 DSGVO;",
-                "Recht auf Einschränkung der Verarbeitung gemäß Art. 18 DSGVO;",
-                "Recht auf Unterrichtung gemäß Art. 19 DSGVO;",
-                "Recht auf Datenübertragbarkeit gemäß Art. 20 DSGVO;",
-                "Recht auf Widerruf erteilter Einwilligungen gemäß Art. 7 Abs. 3 DSGVO;",
-                "Recht auf Beschwerde gemäß Art. 77 DSGVO."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "12.2",
-              "content": [
-                "WIDERSPRUCHSRECHT"
+                "Betreiber der Server & Hosting-Anbieter",
+                "Marketingagenturen & Betreuung der Webseite",
+                "Externe Rechts- & Steuerberatung",
+                "Newsletter-Anbieter",
+                "Dienstleister im Bereich Recruiting",
+                "Dienstleister für Post- und Lieferdienste",
+                "Sonstige Dienste und Tools"
               ]
             },
             {
               "type": "p",
               "content": [
-                "WENN WIR IM RAHMEN EINER INTERESSENABWÄGUNG IHRE PERSONENBEZOGENEN DATEN AUFGRUND UNSERES ÜBERWIEGENDEN BERECHTIGTEN INTERESSES VERARBEITEN, HABEN SIE DAS JEDERZEITIGE RECHT, AUS GRÜNDEN, DIE SICH AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIESE VERARBEITUNG WIDERSPRUCH MIT WIRKUNG FÜR DIE ZUKUNFT EINZULEGEN."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "MACHEN SIE VON IHREM WIDERSPRUCHSRECHT GEBRAUCH, BEENDEN WIR DIE VERARBEITUNG DER BETROFFENEN DATEN. EINE WEITERVERARBEITUNG BLEIBT ABER VORBEHALTEN, WENN WIR ZWINGENDE SCHUTZWÜRDIGE GRÜNDE FÜR DIE VERARBEITUNG NACHWEISEN KÖNNEN, DIE IHRE INTERESSEN, GRUNDRECHTE UND GRUNDFREIHEITEN ÜBERWIEGEN, ODER WENN DIE VERARBEITUNG DER GELTENDMACHUNG, AUSÜBUNG ODER VERTEIDIGUNG VON RECHTSANSPRÜCHEN DIENT."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "WERDEN IHRE PERSONENBEZOGENEN DATEN VON UNS VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, HABEN SIE DAS RECHT, JEDERZEIT WIDERSPRUCH GEGEN DIE VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG EINZULEGEN. SIE KÖNNEN DEN WIDERSPRUCH WIE OBEN BESCHRIEBEN AUSÜBEN."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "MACHEN SIE VON IHREM WIDERSPRUCHSRECHT GEBRAUCH, BEENDEN WIR DIE VERARBEITUNG DER BETROFFENEN DATEN ZU DIREKTWERBEZWECKEN."
+                "Ein Zugang zu Ihren Daten erfolgt nur unter strengen Voraussetzungen (Vertraulichkeitsanforderungen)."
               ]
             }
           ]
         },
         {
           "id": "privacy-sec-13",
-          "title": "13) Dauer der Speicherung personenbezogener Daten",
+          "title": "Rechte betroffener Personen",
           "blocks": [
             {
               "type": "p",
               "content": [
-                "Die Dauer der Speicherung von personenbezogenen Daten bemisst sich anhand der jeweiligen Rechtsgrundlage, am Verarbeitungszweck und – sofern einschlägig – zusätzlich anhand der jeweiligen gesetzlichen Aufbewahrungsfrist (z.B. handels- und steuerrechtliche Aufbewahrungsfristen)."
+                "Werden Ihre personenbezogenen Daten verarbeitet, stehen Ihnen folgende Rechte nach der DSGVO zu:"
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Auskunft (Art. 15 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie haben das Recht, Auskunft über die von uns verarbeiteten personenbezogenen Daten, Verarbeitungszwecke, Empfänger, Speicherdauer, Herkunft der Daten sowie über eine etwaige Übermittlung in Drittländer zu erhalten."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Berichtigung (Art. 16 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie können die unverzügliche Berichtigung unrichtiger oder Vervollständigung unvollständiger Daten verlangen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Löschung (Art. 17 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie können die Löschung Ihrer Daten verlangen, sofern die gesetzlichen Voraussetzungen vorliegen (z.B. Wegfall des Verarbeitungszwecks, Widerruf einer Einwilligung, unrechtmäßige Verarbeitung). Gesetzliche Aufbewahrungspflichten bleiben unberührt."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Einschränkung der Verarbeitung (Art. 18 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie können unter bestimmten Voraussetzungen die Einschränkung der Verarbeitung Ihrer Daten verlangen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Unterrichtung (Art. 19 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Wir informieren Empfänger Ihrer Daten über Berichtigung, Löschung oder Einschränkung der Verarbeitung, sofern dies gesetzlich vorgeschrieben ist."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Datenübertragbarkeit (Art. 20 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie haben das Recht, uns bereitgestellte Daten in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten oder – soweit technisch machbar – an einen anderen Verantwortlichen übertragen zu lassen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Widerspruch (Art. 21 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie können aus Gründen, die sich aus Ihrer besonderen Situation ergeben, der Verarbeitung Ihrer Daten widersprechen. Der Verarbeitung zu Zwecken der Direktwerbung können Sie jederzeit widersprechen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Widerruf von Einwilligungen (Art. 7 Abs. 3 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie können erteilte Einwilligungen jederzeit mit Wirkung für die Zukunft widerrufen."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Beschwerderecht (Art. 77 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren."
+              ]
+            },
+            {
+              "type": "p",
+              "lead": "Automatisierte Entscheidungen (Art. 22 DSGVO)",
+              "content": []
+            },
+            {
+              "type": "p",
+              "content": [
+                "Sie haben das Recht, nicht ausschließlich automatisierten Entscheidungen – einschließlich Profiling – unterworfen zu werden, die rechtliche Wirkung entfalten oder Sie erheblich beeinträchtigen, sofern keine gesetzliche Ausnahme vorliegt."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "privacy-sec-14",
+          "title": "Datensicherheit",
+          "blocks": [
+            {
+              "type": "p",
+              "content": [
+                "Leider ist die Übertragung von Informationen über das Internet nicht vollständig sicher, weshalb wir die Sicherheit, der über das Internet an und über unsere Webseite übermittelten Daten, nicht garantieren können. Wir sichern unsere Webseite und sonstigen Systeme jedoch bestmöglich durch technische und organisatorische Maßnahmen gegen Verlust, Zerstörung, Zugriff, Veränderung oder Verbreitung Ihrer Daten durch unbefugte Personen ab."
               ]
             },
             {
               "type": "p",
               "content": [
-                "Bei der Verarbeitung von personenbezogenen Daten auf Grundlage einer ausdrücklichen Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO werden die betroffenen Daten so lange gespeichert, bis Sie Ihre Einwilligung widerrufen."
+                "Wir treffen Vorkehrungen, um die Sicherheit Ihrer personenbezogenen Daten zu gewährleisten. Ihre Daten werden gewissenhaft vor Verlust, Zerstörung, Verfälschung, Manipulation und unberechtigtem Zugriff oder unberechtigter Offenlegung geschützt."
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "privacy-sec-15",
+          "title": "Änderungen der Datenschutzbestimmungen",
+          "blocks": [
             {
               "type": "p",
               "content": [
-                "Existieren gesetzliche Aufbewahrungsfristen für Daten, die im Rahmen rechtsgeschäftlicher bzw. rechtsgeschäftsähnlicher Verpflichtungen auf der Grundlage von Art. 6 Abs. 1 lit. b DSGVO verarbeitet werden, werden diese Daten nach Ablauf der Aufbewahrungsfristen routinemäßig gelöscht, sofern sie nicht mehr zur Vertragserfüllung oder Vertragsanbahnung erforderlich sind und/oder unsererseits kein berechtigtes Interesse an der Weiterspeicherung fortbesteht."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Bei der Verarbeitung von personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO werden diese Daten so lange gespeichert, bis Sie Ihr Widerspruchsrecht nach Art. 21 Abs. 1 DSGVO ausüben, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Bei der Verarbeitung von personenbezogenen Daten zum Zwecke der Direktwerbung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO werden diese Daten so lange gespeichert, bis Sie Ihr Widerspruchsrecht nach Art. 21 Abs. 2 DSGVO ausüben."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Sofern sich aus den sonstigen Informationen dieser Erklärung über spezifische Verarbeitungssituationen nichts anderes ergibt, werden gespeicherte personenbezogene Daten im Übrigen dann gelöscht, wenn sie für die Zwecke, für die sie erhoben oder auf sonstige Weise verarbeitet wurden, nicht mehr notwendig sind."
+                "Wir behalten uns vor, diese Datenschutzerklärung – erstellt durch ",
+                {
+                  "type": "link",
+                  "href": "https://prico.de/",
+                  "label": "Prico®"
+                },
+                " – jederzeit mit Wirkung für die Zukunft anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen, z. B. bei der Einführung neuer Dienste oder Serviceleistungen."
               ]
             }
           ]
@@ -1362,499 +1190,6 @@
       "imageAlt": "Freunde teilen Craft-Beer Momente - CREW Love is True Love",
       "btnShop": "Hol dir Nachschub",
       "btnUntappd": "Auf Untappd bewerten"
-    }
-  },
-  "GtcPage": {
-    "hero": {
-      "line1": "LANGWEILIG, ABER ES FÜHRT",
-      "line2": "KEIN WEG DARAN VORBEI.",
-      "imageAlt": "CREW Republic Allgemeine Geschäftsbedingungen (AGB)"
-    },
-    "content": {
-      "heading": "Allgemeine Geschäftsbedingungen (AGB)",
-      "date": "Stand: 03.04.2026",
-      "tocTitle": "Inhaltsverzeichnis",
-      "tocItems": [
-        {
-          "id": "gtc-section-1",
-          "label": "Geltungsbereich"
-        },
-        {
-          "id": "gtc-section-2",
-          "label": "Vertragsschluss"
-        },
-        {
-          "id": "gtc-section-3",
-          "label": "Widerrufsrecht"
-        },
-        {
-          "id": "gtc-section-4",
-          "label": "Preise und Zahlungsbedingungen"
-        },
-        {
-          "id": "gtc-section-5",
-          "label": "Liefer- und Versandbedingungen"
-        },
-        {
-          "id": "gtc-section-6",
-          "label": "Vertragsdauer und Vertragsbeendigung bei Abonnementverträgen für Waren"
-        },
-        {
-          "id": "gtc-section-7",
-          "label": "Eigentumsvorbehalt"
-        },
-        {
-          "id": "gtc-section-8",
-          "label": "Mängelhaftung (Gewährleistung)"
-        },
-        {
-          "id": "gtc-section-9",
-          "label": "Haftung"
-        },
-        {
-          "id": "gtc-section-10",
-          "label": "Anwendbares Recht"
-        },
-        {
-          "id": "gtc-section-11",
-          "label": "Gerichtsstand"
-        },
-        {
-          "id": "gtc-section-12",
-          "label": "Alternative Streitbeilegung"
-        }
-      ],
-      "sections": [
-        {
-          "id": "gtc-section-1",
-          "title": "1) Geltungsbereich",
-          "blocks": [
-            {
-              "type": "p",
-              "lead": "1.1",
-              "content": [
-                "Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) der CREW Republic Brewery GmbH (nachfolgend „Verkäufer\"), gelten für alle Verträge zur Lieferung von Waren, die ein Verbraucher oder Unternehmer (nachfolgend „Kunde“) mit dem Verkäufer hinsichtlich der vom Verkäufer in seinem Online-Shop dargestellten Waren abschließt. Hiermit wird der Einbeziehung von eigenen Bedingungen des Kunden widersprochen, es sei denn, es ist etwas anderes vereinbart."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "1.2",
-              "content": [
-                "Verbraucher im Sinne dieser AGB ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "1.3",
-              "content": [
-                "Unternehmer im Sinne dieser AGB ist eine natürliche oder juristische Person oder eine rechtsfähige Personengesellschaft, die bei Abschluss eines Rechtsgeschäfts in Ausübung ihrer gewerblichen oder selbständigen beruflichen Tätigkeit handelt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "1.4",
-              "content": [
-                "Gegenstand des Vertrages kann – je nach Produktbeschreibung des Verkäufers – sowohl der Bezug von Waren im Wege einer Einmallieferung als auch der Bezug von Waren im Wege einer dauerhaften Lieferung (nachfolgend „Abonnementvertrag“) sein. Beim Abonnementvertrag verpflichtet sich der Verkäufer, dem Kunden die vertraglich geschuldete Ware für die Dauer der vereinbarten Vertragslaufzeit in den vertraglich geschuldeten Zeitintervallen zu liefern."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-2",
-          "title": "2) Vertragsschluss",
-          "blocks": [
-            {
-              "type": "p",
-              "lead": "2.1",
-              "content": [
-                "Die im Online-Shop des Verkäufers enthaltenen Produktbeschreibungen stellen keine verbindlichen Angebote seitens des Verkäufers dar, sondern dienen zur Abgabe eines verbindlichen Angebots durch den Kunden."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.2",
-              "content": [
-                "Der Kunde kann das Angebot über das in den Online-Shop des Verkäufers integrierte Online-Bestellformular abgeben. Dabei gibt der Kunde, nachdem er die ausgewählten Waren in den virtuellen Warenkorb gelegt und den elektronischen Bestellprozess durchlaufen hat, durch Klicken des den Bestellvorgang abschließenden Buttons ein rechtlich verbindliches Vertragsangebot in Bezug auf die im Warenkorb enthaltenen Waren ab."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.3",
-              "content": [
-                "Der Verkäufer kann das Angebot des Kunden innerhalb von fünf Tagen annehmen,"
-              ]
-            },
-            {
-              "type": "ul",
-              "items": [
-                "indem er dem Kunden eine schriftliche Auftragsbestätigung oder eine Auftragsbestätigung in Textform (Fax oder E-Mail) übermittelt, wobei insoweit der Zugang der Auftragsbestätigung beim Kunden maßgeblich ist, oder",
-                "indem er dem Kunden die bestellte Ware liefert, wobei insoweit der Zugang der Ware beim Kunden maßgeblich ist, oder",
-                "indem er den Kunden nach Abgabe von dessen Bestellung zur Zahlung auffordert."
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                "Liegen mehrere der vorgenannten Alternativen vor, kommt der Vertrag in dem Zeitpunkt zustande, in dem eine der vorgenannten Alternativen zuerst eintritt. Die Frist zur Annahme des Angebots beginnt am Tag nach der Absendung des Angebots durch den Kunden zu laufen und endet mit dem Ablauf des fünften Tages, welcher auf die Absendung des Angebots folgt. Nimmt der Verkäufer das Angebot des Kunden innerhalb vorgenannter Frist nicht an, so gilt dies als Ablehnung des Angebots mit der Folge, dass der Kunde nicht mehr an seine Willenserklärung gebunden ist."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.4",
-              "content": [
-                "Bei Auswahl einer von PayPal angebotenen Zahlungsart erfolgt die Zahlungsabwicklung über den Zahlungsdienstleister PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg (im Folgenden: „PayPal“), unter Geltung der PayPal-Nutzungsbedingungen, einsehbar unter ",
-                {
-                  "type": "link",
-                  "href": "https://www.paypal.com/de/legalhub/paypal/useragreement-full",
-                  "label": "https://www.paypal.com/de/legalhub/paypal/useragreement-full"
-                },
-                " oder – falls der Kunde nicht über ein PayPal-Konto verfügt – unter Geltung der Bedingungen für Zahlungen ohne PayPal-Konto, einsehbar unter ",
-                {
-                  "type": "link",
-                  "href": "https://www.paypal.com/de/legalhub/paypal/privacywax-full",
-                  "label": "https://www.paypal.com/de/legalhub/paypal/privacywax-full"
-                },
-                ". Zahlt der Kunde mittels einer im Online-Bestellvorgang auswählbaren von PayPal angebotenen Zahlungsart, erklärt der Verkäufer schon jetzt die Annahme des Angebots des Kunden in dem Zeitpunkt, in dem der Kunde den Button anklickt, welcher den Bestellvorgang abschließt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.5",
-              "content": [
-                "Bei Auswahl der Zahlungsart „Amazon Payments\" erfolgt die Zahlungsabwicklung über den Zahlungsdienstleister Amazon Payments Europe s.c.a., 38 avenue John F. Kennedy, L-1855 Luxemburg (im Folgenden: „Amazon“), unter Geltung der Amazon Payments Europe Nutzungsvereinbarung, einsehbar unter ",
-                {
-                  "type": "link",
-                  "href": "https://pay.amazon.de/help/201751590",
-                  "label": "https://pay.amazon.de/help/201751590"
-                },
-                ". Wählt der Kunde im Rahmen des Online-Bestellvorgangs „Amazon Payments“ als Zahlungsart aus, erteilt er durch Klicken des den Bestellvorgang abschließenden Buttons zugleich auch einen Zahlungsauftrag an Amazon. Für diesen Fall erklärt der Verkäufer schon jetzt die Annahme des Angebots des Kunden in dem Zeitpunkt, in dem der Kunde durch Klicken des den Bestellvorgang abschließenden Buttons den Zahlungsvorgang auslöst."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.6",
-              "content": [
-                "Bei der Abgabe eines Angebots über das Online-Bestellformular des Verkäufers wird der Vertragstext nach dem Vertragsschluss vom Verkäufer gespeichert und dem Kunden nach Absendung von dessen Bestellung in Textform (z. B. E-Mail, Fax oder Brief) übermittelt. Eine darüber hinausgehende Zugänglichmachung des Vertragstextes durch den Verkäufer erfolgt nicht. Sofern der Kunde vor Absendung seiner Bestellung ein Nutzerkonto im Online-Shop des Verkäufers eingerichtet hat, werden die Bestelldaten auf der Website des Verkäufers archiviert und können vom Kunden über dessen passwortgeschütztes Nutzerkonto unter Angabe der entsprechenden Login-Daten kostenlos abgerufen werden."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.7",
-              "content": [
-                "Vor verbindlicher Abgabe der Bestellung über das Online-Bestellformular des Verkäufers kann der Kunde mögliche Eingabefehler durch aufmerksames Lesen der auf dem Bildschirm dargestellten Informationen erkennen. Ein wirksames technisches Mittel zur besseren Erkennung von Eingabefehlern kann dabei die Vergrößerungsfunktion des Browsers sein, mit deren Hilfe die Darstellung auf dem Bildschirm vergrößert wird. Seine Eingaben kann der Kunde im Rahmen des elektronischen Bestellprozesses so lange über die üblichen Tastatur- und Mausfunktionen korrigieren, bis er den Button anklickt, welcher den Bestellvorgang abschließt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.8",
-              "content": [
-                "Für den Vertragsschluss steht die deutsche Sprache zur Verfügung."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.9",
-              "content": [
-                "Die Bestellabwicklung und Kontaktaufnahme finden in der Regel per E-Mail und automatisierter Bestellabwicklung statt. Der Kunde hat sicherzustellen, dass die von ihm zur Bestellabwicklung angegebene E-Mail-Adresse zutreffend ist, so dass unter dieser Adresse die vom Verkäufer versandten E-Mails empfangen werden können. Insbesondere hat der Kunde bei dem Einsatz von SPAM-Filtern sicherzustellen, dass alle vom Verkäufer oder von diesem mit der Bestellabwicklung beauftragten Dritten versandten E-Mails zugestellt werden können."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "2.10",
-              "content": [
-                "Bei einer Bestellung von alkoholischen Getränken bestätigt der Kunde mit Absenden der Bestellung, dass er das gesetzlich erforderliche Mindestalter erreicht hat."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-3",
-          "title": "3) Widerrufsrecht",
-          "blocks": [
-            {
-              "type": "p",
-              "lead": "3.1",
-              "content": [
-                "Verbrauchern steht grundsätzlich ein Widerrufsrecht zu."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "3.2",
-              "content": [
-                "Nähere Informationen zum Widerrufsrecht ergeben sich aus der Widerrufsbelehrung des Verkäufers."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-4",
-          "title": "4) Preise und Zahlungsbedingungen",
-          "blocks": [
-            {
-              "type": "p",
-              "lead": "4.1",
-              "content": [
-                "Sofern sich aus der Produktbeschreibung des Verkäufers nichts anderes ergibt, handelt es sich bei den angegebenen Preisen um Gesamtpreise, die die gesetzliche Umsatzsteuer enthalten. Gegebenenfalls zusätzlich anfallende Liefer- und Versandkosten werden in der jeweiligen Produktbeschreibung gesondert angegeben."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "4.2",
-              "content": [
-                "Die Zahlungsmöglichkeit/en wird/werden dem Kunden im Online-Shop des Verkäufers mitgeteilt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "4.3",
-              "content": [
-                "Bei Auswahl einer über den Zahlungsdienst „Klarna\" angebotenen Zahlungsart erfolgt die Zahlungsabwicklung über die Klarna Bank AB (publ), Sveavägen 46, 111 34 Stockholm, Schweden (nachfolgend „Klarna“). Nähere Informationen sowie die Bedingungen von Klarna hierzu sind hier einsehbar:"
-              ]
-            },
-            {
-              "type": "p",
-              "content": [
-                {
-                  "type": "link",
-                  "href": "http://wp12895614.server-he.de/versand-und-lieferung/",
-                  "label": "http://wp12895614.server-he.de/versand-und-lieferung/"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-5",
-          "title": "5) Liefer- und Versandbedingungen",
-          "blocks": [
-            {
-              "type": "p",
-              "lead": "5.1",
-              "content": [
-                "Bietet der Verkäufer den Versand der Ware an, so erfolgt die Lieferung innerhalb des vom Verkäufer angegebenen Liefergebietes an die vom Kunden angegebene Lieferanschrift, sofern nichts anderes vereinbart ist. Bei der Abwicklung der Transaktion ist die in der Bestellabwicklung des Verkäufers angegebene Lieferanschrift maßgeblich."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "5.2",
-              "content": [
-                "Scheitert die Zustellung der Ware aus Gründen, die der Kunde zu vertreten hat, trägt der Kunde die dem Verkäufer hierdurch entstehenden angemessenen Kosten. Dies gilt im Hinblick auf die Kosten für die Hinsendung nicht, wenn der Kunde sein Widerrufsrecht wirksam ausübt. Für die Rücksendekosten gilt bei wirksamer Ausübung des Widerrufsrechts durch den Kunden die in der Widerrufsbelehrung des Verkäufers hierzu getroffene Regelung."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "5.3",
-              "content": [
-                "Handelt der Kunde als Unternehmer, geht die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung der verkauften Ware auf den Kunden über, sobald der Verkäufer die Sache dem Spediteur, dem Frachtführer oder der sonst zur Ausführung der Versendung bestimmten Person oder Anstalt ausgeliefert hat. Handelt der Kunde als Verbraucher, geht die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung der verkauften Ware grundsätzlich erst mit Übergabe der Ware an den Kunden oder eine empfangsberechtigte Person über. Abweichend hiervon geht die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung der verkauften Ware auch bei Verbrauchern bereits auf den Kunden über, sobald der Verkäufer die Sache dem Spediteur, dem Frachtführer oder der sonst zur Ausführung der Versendung bestimmten Person oder Anstalt ausgeliefert hat, wenn der Kunde den Spediteur, den Frachtführer oder die sonst zur Ausführung der Versendung bestimmte Person oder Anstalt mit der Ausführung beauftragt und der Verkäufer dem Kunden diese Person oder Anstalt zuvor nicht benannt hat."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "5.4",
-              "content": [
-                "Der Verkäufer behält sich das Recht vor, im Falle nicht richtiger oder nicht ordnungsgemäßer Selbstbelieferung vom Vertrag zurückzutreten. Dies gilt nur für den Fall, dass die Nichtlieferung nicht vom Verkäufer zu vertreten ist und dieser mit der gebotenen Sorgfalt ein konkretes Deckungsgeschäft mit dem Zulieferer abgeschlossen hat. Der Verkäufer wird alle zumutbaren Anstrengungen unternehmen, um die Ware zu beschaffen. Im Falle der Nichtverfügbarkeit oder der nur teilweisen Verfügbarkeit der Ware wird der Kunde unverzüglich informiert und die Gegenleistung unverzüglich erstattet."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "5.5",
-              "content": [
-                "Selbstabholung ist aus logistischen Gründen nicht möglich."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-6",
-          "title": "6) Vertragsdauer und Vertragsbeendigung bei Abonnementverträgen für Waren",
-          "blocks": [
-            {
-              "type": "p",
-              "lead": "6.1",
-              "content": [
-                "Abonnementverträge werden unbefristet geschlossen und können vom Kunden jederzeit ohne Einhaltung einer Kündigungsfrist gekündigt werden."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "6.2",
-              "content": [
-                "Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt. Ein wichtiger Grund liegt vor, wenn dem kündigenden Teil unter Berücksichtigung aller Umstände des Einzelfalls und unter Abwägung der beiderseitigen Interessen die Fortsetzung des Vertragsverhältnisses bis zur vereinbarten Beendigung oder bis zum Ablauf einer Kündigungsfrist nicht zugemutet werden kann."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "6.3",
-              "content": [
-                "Kündigungen können schriftlich, in Textform (z. B. per E-Mail) oder in elektronischer Form über die vom Verkäufer auf seiner Website vorgehaltene Kündigungsvorrichtung (Kündigungsbutton) erfolgen."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-7",
-          "title": "7) Eigentumsvorbehalt",
-          "blocks": [
-            {
-              "type": "p",
-              "content": [
-                "Tritt der Verkäufer in Vorleistung, behält er sich bis zur vollständigen Bezahlung des geschuldeten Kaufpreises das Eigentum an der gelieferten Ware vor."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-8",
-          "title": "8) Mängelhaftung (Gewährleistung)",
-          "blocks": [
-            {
-              "type": "p",
-              "content": [
-                "Soweit sich aus den nachfolgenden Regelungen nichts anderes ergibt, gelten die Vorschriften der gesetzlichen Mängelhaftung. Hiervon abweichend gilt bei Verträgen zur Lieferung von Waren:"
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "8.1",
-              "content": [
-                "Handelt der Kunde als Unternehmer,"
-              ]
-            },
-            {
-              "type": "ul",
-              "items": [
-                "hat der Verkäufer die Wahl der Art der Nacherfüllung;",
-                "beträgt bei neuen Waren die Verjährungsfrist für Mängelrechte ein Jahr ab Ablieferung der Ware;",
-                "sind bei gebrauchten Waren die Mängelrechte ausgeschlossen;",
-                "beginnt die Verjährung nicht erneut, wenn im Rahmen der Mängelhaftung eine Ersatzlieferung erfolgt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "8.2",
-              "content": [
-                "Die vorstehend geregelten Haftungsbeschränkungen und Fristverkürzungen gelten nicht"
-              ]
-            },
-            {
-              "type": "ul",
-              "items": [
-                "für Schadensersatz- und Aufwendungsersatzansprüche des Kunden,",
-                "für den Fall, dass der Verkäufer den Mangel arglistig verschwiegen hat,",
-                "für Waren, die entsprechend ihrer üblichen Verwendungsweise für ein Bauwerk verwendet worden sind und dessen Mangelhaftigkeit verursacht haben,",
-                "für eine ggf. bestehende Verpflichtung des Verkäufers zur Bereitstellung von Aktualisierungen für digitale Produkte, bei Verträgen zur Lieferung von Waren mit digitalen Elementen."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "8.3",
-              "content": [
-                "Darüber hinaus gilt für Unternehmer, dass die gesetzlichen Verjährungsfristen für einen ggf. bestehenden gesetzlichen Rückgriffsanspruch unberührt bleiben."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "8.4",
-              "content": [
-                "Handelt der Kunde als Kaufmann i.S.d. § 1 HGB, trifft ihn die kaufmännische Untersuchungs- und Rügepflicht gemäß § 377 HGB. Unterlässt der Kunde die dort geregelten Anzeigepflichten, gilt die Ware als genehmigt."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "8.5",
-              "content": [
-                "Handelt der Kunde als Verbraucher, so wird er gebeten, angelieferte Waren mit offensichtlichen Transportschäden bei dem Zusteller zu reklamieren und den Verkäufer hiervon in Kenntnis zu setzen. Kommt der Kunde dem nicht nach, hat dies keinerlei Auswirkungen auf seine gesetzlichen oder vertraglichen Mängelansprüche."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-9",
-          "title": "9) Haftung",
-          "blocks": [
-            {
-              "type": "p",
-              "content": [
-                "Der Verkäufer haftet dem Kunden aus allen vertraglichen, vertragsähnlichen und gesetzlichen, auch deliktischen Ansprüchen auf Schadens- und Aufwendungsersatz wie folgt:"
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "9.1",
-              "content": [
-                "Der Verkäufer haftet aus jedem Rechtsgrund uneingeschränkt"
-              ]
-            },
-            {
-              "type": "ul",
-              "items": [
-                "bei Vorsatz oder grober Fahrlässigkeit,",
-                "bei vorsätzlicher oder fahrlässiger Verletzung des Lebens, des Körpers oder der Gesundheit,",
-                "aufgrund eines Garantieversprechens, soweit diesbezüglich nichts anderes geregelt ist,",
-                "aufgrund zwingender Haftung wie etwa nach dem Produkthaftungsgesetz."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "9.2",
-              "content": [
-                "Verletzt der Verkäufer fahrlässig eine wesentliche Vertragspflicht, ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt, sofern nicht gemäß vorstehender Ziffer unbeschränkt gehaftet wird. Wesentliche Vertragspflichten sind Pflichten, die der Vertrag dem Verkäufer nach seinem Inhalt zur Erreichung des Vertragszwecks auferlegt, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "9.3",
-              "content": [
-                "Im Übrigen ist eine Haftung des Verkäufers ausgeschlossen."
-              ]
-            },
-            {
-              "type": "p",
-              "lead": "9.4",
-              "content": [
-                "Vorstehende Haftungsregelungen gelten auch im Hinblick auf die Haftung des Verkäufers für seine Erfüllungsgehilfen und gesetzlichen Vertreter."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-10",
-          "title": "10) Anwendbares Recht",
-          "blocks": [
-            {
-              "type": "p",
-              "content": [
-                "Für sämtliche Rechtsbeziehungen der Parteien gilt das Recht der Bundesrepublik Deutschland unter Ausschluss der Gesetze über den internationalen Kauf beweglicher Waren. Bei Verbrauchern gilt diese Rechtswahl nur insoweit, als nicht der gewährte Schutz durch zwingende Bestimmungen des Rechts des Staates, in dem der Verbraucher seinen gewöhnlichen Aufenthalt hat, entzogen wird."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-11",
-          "title": "11) Gerichtsstand",
-          "blocks": [
-            {
-              "type": "p",
-              "content": [
-                "Handelt der Kunde als Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen mit Sitz im Hoheitsgebiet der Bundesrepublik Deutschland, ist ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Vertrag der Geschäftssitz des Verkäufers. Hat der Kunde seinen Sitz außerhalb des Hoheitsgebiets der Bundesrepublik Deutschland, so ist der Geschäftssitz des Verkäufers ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Vertrag, wenn der Vertrag oder Ansprüche aus dem Vertrag der beruflichen oder gewerblichen Tätigkeit des Kunden zugerechnet werden können. Der Verkäufer ist in den vorstehenden Fällen jedoch in jedem Fall berechtigt, das Gericht am Sitz des Kunden anzurufen."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gtc-section-12",
-          "title": "12) Alternative Streitbeilegung",
-          "blocks": [
-            {
-              "type": "p",
-              "content": [
-                "Der Verkäufer ist zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit."
-              ]
-            }
-          ]
-        }
-      ]
     }
   },
   "NotFoundPage": {

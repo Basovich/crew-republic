@@ -26,7 +26,7 @@ gsap.registerPlugin(useGSAP);
 
 type VerificationSnapshot = 'ssr' | 'verified' | 'unverified';
 
-const LEGAL_EXEMPT_PATHS = new Set(['/privacy-policy', '/imprint', '/gtc']);
+const LEGAL_EXEMPT_PATHS = new Set(['/privacy-policy', '/imprint']);
 
 function getClientSnapshot(): VerificationSnapshot {
   return hasAgeVerifiedCookie() ? 'verified' : 'unverified';
@@ -270,4 +270,3 @@ export function AgeGate() {
     </div>
   );
 }
-

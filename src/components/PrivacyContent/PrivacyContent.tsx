@@ -20,12 +20,20 @@ export interface PrivacyParagraphBlock {
   content: PrivacyInlineNode[];
 }
 
+export interface PrivacySubheadingBlock {
+  type: 'h3';
+  text: string;
+}
+
 export interface PrivacyListBlock {
   type: 'ul';
   items: string[];
 }
 
-export type PrivacyBlock = PrivacyParagraphBlock | PrivacyListBlock;
+export type PrivacyBlock =
+  | PrivacyParagraphBlock
+  | PrivacySubheadingBlock
+  | PrivacyListBlock;
 
 export interface PrivacySection {
   id: string;
@@ -35,6 +43,7 @@ export interface PrivacySection {
 
 export interface PrivacyContentData {
   heading: string;
+  intro?: PrivacyBlock[];
   date?: string;
   sections: PrivacySection[];
 }
@@ -52,6 +61,13 @@ function renderInlineNodes(nodes: PrivacyInlineNode[]) {
     if (node.type === 'br') {
       return <br key={`br-${idx}`} />;
     }
+    if (node.href.startsWith('mailto:') || node.href.startsWith('tel:')) {
+      return (
+        <a key={`lnk-${idx}`} href={node.href}>
+          {node.label}
+        </a>
+      );
+    }
     return (
       <a
         key={`lnk-${idx}`}
@@ -61,6 +77,52 @@ function renderInlineNodes(nodes: PrivacyInlineNode[]) {
       >
         {node.label}
       </a>
+    );
+  });
+}
+
+function renderBlocks(blocks: PrivacyBlock[], keyPrefix: string) {
+  return blocks.map((block, bIdx) => {
+    if (block.type === 'ul') {
+      return (
+        <ul key={`${keyPrefix}-ul-${bIdx}`} className={styles.bulletList}>
+          {block.items.map((item, iIdx) => (
+            <li
+              key={`${keyPrefix}-li-${bIdx}-${iIdx}`}
+              className={styles.bulletItem}
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      );
+    }
+
+    if (block.type === 'h3') {
+      return (
+        <Heading
+          key={`${keyPrefix}-h3-${bIdx}`}
+          level="tagline"
+          as="h3"
+          className={styles.subHeading}
+        >
+          {block.text}
+        </Heading>
+      );
+    }
+
+    const hasContent = block.content.length > 0;
+
+    return (
+      <p key={`${keyPrefix}-p-${bIdx}`} className={styles.paragraph}>
+        {block.lead && (
+          <>
+            <b className={styles.leadBold}>{block.lead}</b>
+            {hasContent ? '\u00A0' : null}
+          </>
+        )}
+        {hasContent ? renderInlineNodes(block.content) : null}
+      </p>
     );
   });
 }
@@ -76,6 +138,12 @@ export function PrivacyContent({
           {data.heading}
         </Heading>
 
+        {data.intro && data.intro.length > 0 && (
+          <div className={styles.introBlock}>
+            {renderBlocks(data.intro, 'privacy-intro')}
+          </div>
+        )}
+
         <div className={styles.sectionsList}>
           {data.sections.map((sec) => (
             <article key={sec.id} className={styles.sectionBlock}>
@@ -84,37 +152,7 @@ export function PrivacyContent({
               </Heading>
 
               <div className={styles.sectionBody}>
-                {sec.blocks.map((block, bIdx) => {
-                  if (block.type === 'ul') {
-                    return (
-                      <ul
-                        key={`${sec.id}-ul-${bIdx}`}
-                        className={styles.bulletList}
-                      >
-                        {block.items.map((item, iIdx) => (
-                          <li
-                            key={`${sec.id}-li-${bIdx}-${iIdx}`}
-                            className={styles.bulletItem}
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    );
-                  }
-
-                  return (
-                    <p key={`${sec.id}-p-${bIdx}`} className={styles.paragraph}>
-                      {block.lead && (
-                        <>
-                          <b className={styles.leadBold}>{block.lead}</b>
-                          {'\u00A0'}
-                        </>
-                      )}
-                      {renderInlineNodes(block.content)}
-                    </p>
-                  );
-                })}
+                {renderBlocks(sec.blocks, sec.id)}
               </div>
             </article>
           ))}

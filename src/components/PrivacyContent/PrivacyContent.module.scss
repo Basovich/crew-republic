@@ -40,6 +40,17 @@
   }
 }
 
+.introBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+
+  @include responsive(md) {
+    gap: 18px;
+  }
+}
+
 .sectionsList {
   display: flex;
   flex-direction: column;
@@ -74,6 +85,27 @@
 
   @include responsive(md) {
     gap: 18px;
+  }
+}
+
+.subHeading {
+  color: #ffffff;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  margin-top: 8px;
+  font-size: 18px;
+
+  @include responsive(md) {
+    font-size: 20px;
+  }
+
+  @include responsive(lg) {
+    font-size: 22px;
+  }
+
+  &:first-child {
+    margin-top: 0;
   }
 }
 

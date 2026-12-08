@@ -44,21 +44,25 @@
 
 .emblemLink {
   position: relative;
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  overflow: hidden;
+  width: 100%;
+  max-width: 280px;
   text-decoration: none;
   cursor: pointer;
-  flex-shrink: 0;
   transition: opacity 0.2s ease, transform 0.2s ease;
 
+  @include responsive(sm) {
+    max-width: 360px;
+  }
+
   @include responsive(md) {
-    width: 240px;
-    height: 240px;
+    max-width: 480px;
+  }
+
+  @include responsive(lg) {
+    max-width: 592px;
   }
 
   @include hover {
@@ -68,41 +72,18 @@
 
   &:focus-visible {
     outline: 2px solid $color-primary;
-    outline-offset: 4px;
-    border-radius: 50%;
+    outline-offset: 6px;
+    border-radius: $radius-sm;
   }
 }
 
-.emblemMobile {
+.footerLogo {
   display: block;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 358px;
-  max-width: none;
-  height: 220px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 592 / 106;
   pointer-events: none;
-
-  @include responsive(md) {
-    display: none;
-  }
-}
-
-.emblemDesktop {
-  display: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 1200px;
-  max-width: none;
-  height: 240px;
-  pointer-events: none;
-
-  @include responsive(md) {
-    display: block;
-  }
+  overflow: visible;
 }
 
 .columns {

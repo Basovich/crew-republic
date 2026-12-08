@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { useSmoothScroll } from '@/components/SmoothScrollProvider/SmoothScrollProvider';
 import { UsFlag, GermanFlag } from '@/components/Header/FlagIcons';
 import { Button } from '@/components/Button/Button';
+import { FooterLogoAnimated } from './FooterLogoAnimated';
 import styles from './Footer.module.scss';
 
 export function Footer() {
@@ -25,7 +25,7 @@ export function Footer() {
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className={styles.container}>
-        {/* Top Emblem */}
+        {/* Top Logo */}
         <div className={styles.emblemWrapper}>
           <Link
             href="/"
@@ -33,22 +33,7 @@ export function Footer() {
             aria-label={t('emblemAlt')}
             onClick={handleEmblemClick}
           >
-            <Image
-              src="/images/footer-emblem.svg"
-              alt={t('emblemAlt')}
-              width={1200}
-              height={240}
-              className={styles.emblemDesktop}
-              loading="lazy"
-            />
-            <Image
-              src="/images/footer-emblem-mobile.svg"
-              alt={t('emblemAlt')}
-              width={358}
-              height={220}
-              className={styles.emblemMobile}
-              loading="lazy"
-            />
+            <FooterLogoAnimated className={styles.footerLogo} />
           </Link>
         </div>
 
@@ -92,12 +77,6 @@ export function Footer() {
           <div className={`${styles.column} ${styles.colOurService}`}>
             <span className={styles.columnTagline}>{t('ourService')}</span>
             <nav className={styles.linksNav} aria-label={t('ourService')}>
-              <Link
-                href="/gtc"
-                className={styles.drukLink}
-              >
-                {t('gtc')}
-              </Link>
               <Link
                 href="/privacy-policy"
                 className={styles.drukLink}
