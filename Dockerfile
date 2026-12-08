@@ -1,18 +1,18 @@
 # syntax=docker/dockerfile:1
+ARG CI_REGISTRY=gitlab.bitburger-braugruppe.de:5050
 
 # -----------------------------------------------------------------------------
-# 1. Base Node.js 20 Alpine Image
+# 1. Base: docker-ci-worker node (Node.js 24, Alpine)
 # -----------------------------------------------------------------------------
-FROM node:20-alpine AS base
-RUN apk add --no-cache libc6-compat
+FROM $CI_REGISTRY/bitburger/gitlab/docker-ci-worker/node:node-24-alpine AS base
 WORKDIR /app
 
 # -----------------------------------------------------------------------------
 # 2. Dependencies Stage
 # -----------------------------------------------------------------------------
 FROM base AS deps
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY --link package.json package-lock.json ./
+RUN --mount=type=cache,target=${NPM_CONFIG_CACHE} npm ci
 
 # -----------------------------------------------------------------------------
 # 3. Local Development Stage (Target: dev)
@@ -28,12 +28,13 @@ ENV HOSTNAME="0.0.0.0"
 CMD ["npm", "run", "dev"]
 
 # -----------------------------------------------------------------------------
-# 4. Production Builder Stage
+# 4. Production Builder Stage (Target: builder)
 # -----------------------------------------------------------------------------
 FROM base AS builder
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ARG NEXT_PUBLIC_SITE_URL=https://crewrepublic.de
+# NEXT_PUBLIC_* variables are inlined into the client bundle at build time
+ARG NEXT_PUBLIC_SITE_URL=https://www.crewrepublic.de
 ARG NEXT_PUBLIC_ENABLE_ETRACKER=false
 ARG NEXT_PUBLIC_ETRACKER_CODE=1BEBdV
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
@@ -41,33 +42,27 @@ ENV NEXT_PUBLIC_ENABLE_ETRACKER=${NEXT_PUBLIC_ENABLE_ETRACKER}
 ENV NEXT_PUBLIC_ETRACKER_CODE=${NEXT_PUBLIC_ETRACKER_CODE}
 
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-RUN npm run build
+COPY --link . .
+RUN --mount=type=cache,target=${NPM_CONFIG_CACHE} npm run build
 
 # -----------------------------------------------------------------------------
 # 5. Production Runner Stage (Default Target: runner)
 # -----------------------------------------------------------------------------
-FROM base AS runner
+FROM $CI_REGISTRY/bitburger/infrastruktur/docker-base-images/node/24-common:v1-alpine AS runner
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+WORKDIR /var/www/html
 
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+COPY --from=builder --chown=node:node /app/public ./public
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
-COPY --from=builder /app/public ./public
-
-# Pre-create .next cache directory with proper permissions for next/image optimization
-RUN mkdir .next && chown nextjs:nodejs .next
-
-# Copy standalone server output and static assets
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
+# Runtime cache directory for the Next.js image optimizer and fetch cache.
+# Mounted as tmpfs in docker-compose.yml, so it must exist in the image.
+RUN mkdir -p .next/cache
 
 EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 CMD ["node", "server.js"]
-

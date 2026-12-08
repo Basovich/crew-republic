@@ -88,13 +88,32 @@ npx tsc --noEmit
 
 ## 5. Docker (Production & Local Development)
 
-The repository includes a multi-stage `Dockerfile` (using Next.js `output: "standalone"`), `.dockerignore`, `docker-compose.yml` (for Production/Staging), and `docker-compose.dev.yml` (for Local Development with Hot Reload).
+The repository includes a multi-stage `Dockerfile` (using Next.js `output: "standalone"`), `docker-bake.hcl`, `.dockerignore`, `docker-compose.yml` (for Production/Staging), and `docker-compose.dev.yml` (for Local Development with Hot Reload).
+
+The images are built with [docker buildx bake](https://docs.docker.com/build/bake/) on the Bitburger CI worker image (`docker-ci-worker/node:node-24-alpine`, Node.js 24 on Alpine); the production server runs on the Bitburger base image `docker-base-images/node/24-common:v1-alpine` (Node.js 24, Alpine, non-root user `node`). Builder and runner share the same libc (musl), so native module prebuilds such as `sharp` resolve directly for the runtime.
+
+- Build: `docker buildx bake`
+- Deploy: `docker compose up -d --pull=always --always-recreate-deps --remove-orphans --wait`
+
+The GitLab CI pipeline builds and pushes the image as `${CI_REGISTRY_IMAGE}/app:${CI_COMMIT_REF_SLUG}` (`build:docker`) and deploys the compose stack via SSH for the `staging` and `main` branches (`deploy:docker`). A CycloneDX SBOM is generated and uploaded to Dependency Track for `main`.
+
+### Environment variables (deployment)
+
+GitLab CI/CD provides `CI_REGISTRY`, `CI_REGISTRY_IMAGE`, `CI_COMMIT_REF_SLUG`, `CI_COMMIT_BRANCH`, `CI_PROJECT_TITLE` and `CI_PROJECT_URL`. Deployment specific:
+
+- `EXTERNAL_PORT`: Host port published for the app container (default in CI: `3032`, per wiki "Infrastruktur")
+- `SITE_URL`: Public site URL, maintained as an environment-scoped CI/CD variable in the GitLab project settings (staging: `https://dev-docker-crewrepublic-de.k1net.de`, production: `https://www.crewrepublic.de`); used as GitLab environment URL and as build-time `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_SITE_URL`: Public canonical base URL, derived from `SITE_URL` in `build:docker`/`deploy:docker`
+- `SITE_PASSWORD` / `SITE_PASSWORD_SECRET`: Optional server-side password protection, set as protected/masked CI/CD variables for staging
+
+`NEXT_PUBLIC_*` variables are inlined into the client bundle at build time; the bake build uses the production defaults from the `Dockerfile` build args.
 
 ### Production / Staging with Docker Compose
 ```bash
-docker compose up -d --build
+docker buildx bake
+docker compose up -d --pull=always --always-recreate-deps --remove-orphans --wait
 ```
-This builds the minimal `runner` stage (`node:20-alpine`, non-root user `nextjs`) and starts the standalone server at `http://localhost:3000`.
+This builds the `runner` stage and starts the standalone server at `http://localhost:3000` (`EXTERNAL_PORT` on the host). The container runs with a read-only root filesystem; the Next.js runtime cache (`.next/cache`), `/tmp` and `/run` are mounted as tmpfs.
 
 ### Local Development with Docker Compose (Hot Reload)
 ```bash
@@ -112,7 +131,7 @@ In a standard staging or production setup, place **Nginx** (or Apache / Traefik 
 1. **Reverse Proxy & Forwarded Headers**: Forward `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto` so `src/proxy.ts` (`next-intl`) and Server Actions resolve the correct domain, protocol, and locale redirects.
 2. **Immutable Static Assets (`/_next/static/`)**: Files under `/_next/static/` use content hashes in their filenames and should be cached with `Cache-Control: public, max-age=31536000, immutable`.
 3. **Gzip / Brotli Compression**: Enable compression for `application/json` (crucial for Lottie animation JSON files under `/images/*/animations/*.json`), `text/css`, `application/javascript`, `image/svg+xml`, and `font/woff2`.
-4. **CI/CD Pipeline (`.gitlab-ci.yml`)**: This is a pure Node.js / TypeScript project. The included `.gitlab-ci.yml` replaces legacy PHP checks (`php_codesniffer`, `php-lint`) with Node.js 20 jobs (`code_quality:eslint`, `code_quality:typecheck`, and `build:production`).
+4. **CI/CD Pipeline (`.gitlab-ci.yml`)**: The pipeline runs `code_quality:eslint` and `code_quality:typecheck` on the `docker-ci-worker/node:node-24-alpine` image, a Trivy security scan, then builds and pushes the Docker image via buildx bake (`build:docker`) and deploys the compose stack (`deploy:docker`) for `staging` and `main` (staging to `dockman101`, production to `dockman112`, port `3032`).
 
 ### Example Nginx Configuration:
 

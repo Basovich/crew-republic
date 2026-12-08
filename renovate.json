@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>bitburger/gitlab/renovate-runner//presets/dkd"
+  ],
+  "packageRules": [
+    {
+      "rangeStrategy": "update-lockfile",
+      "matchPackageNames": [
+        "*"
+      ]
+    }
+  ]
+}

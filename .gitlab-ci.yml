@@ -1,38 +1,113 @@
-image: node:20-alpine
+include:
+  - project: 'bitburger/gitlab/ci-templates'
+    file:
+      - '/v1/docker/compose.yml'
+      - '/v1/security/sbom.yml'
+      - '/v1/security/trivy.yml'
 
-stages:
-  - test
-  - build
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+default:
+  interruptible: true
+  timeout: '30m'
 
 variables:
-  NEXT_TELEMETRY_DISABLED: "1"
+  COMPOSE_PROJECT_NAME: '$CI_PROJECT_PATH_SLUG-$CI_COMMIT_REF_SLUG'
+  COMPOSE_FILE: 'docker-compose.yml'
 
-cache:
-  key:
-    files:
-      - package-lock.json
-  paths:
-    - .npm/
-
-before_script:
-  - npm ci --cache .npm --prefer-offline
+stages:
+  - 'test'
+  - 'build'
+  - 'deploy'
+  - 'dependency-track'
 
 code_quality:eslint:
-  stage: test
+  stage: 'test'
+  image: '$CI_REGISTRY/bitburger/gitlab/docker-ci-worker/node:node-24-alpine'
   script:
-    - npm run lint
+    - 'npm ci'
+    - 'npm run lint'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - when: on_success
 
 code_quality:typecheck:
-  stage: test
+  stage: 'test'
+  image: '$CI_REGISTRY/bitburger/gitlab/docker-ci-worker/node:node-24-alpine'
   script:
-    - npx tsc --noEmit
+    - 'npm ci'
+    - 'npx tsc --noEmit'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - when: on_success
 
-build:production:
-  stage: build
-  script:
-    - npm run build
-  artifacts:
-    paths:
-      - .next/
-    expire_in: 1 day
+trivy:security:
+  extends: '.trivy:security:blocked'
 
+build:docker:
+  extends: '.build:docker:bake'
+  image: 'docker:29.10.1'
+  dependencies: []
+  services:
+    - name: 'docker:29.10.1-dind'
+  variables:
+    NEXT_PUBLIC_SITE_URL: '$SITE_URL'
+  environment:
+    name: '$CI_COMMIT_REF_SLUG'
+    action: 'prepare'
+    url: '${SITE_URL}'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: 'on_success'
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      when: 'on_success'
+    - if: '$CI_COMMIT_BRANCH'
+      variables:
+        PUSH_IMAGE: 0
+      when: 'on_success'
+
+deploy:docker:
+  extends: '.deploy:docker'
+  image: 'docker:29.10.1'
+  interruptible: false
+  needs: [ 'build:docker' ]
+  variables:
+    NEXT_PUBLIC_SITE_URL: '$SITE_URL'
+  environment:
+    name: '$CI_COMMIT_REF_SLUG'
+    url: '${SITE_URL}'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      variables:
+        DOCKER_HOST: 'ssh://git@dockman101.k1net.de:22005'
+        EXTERNAL_PORT: '3032'
+      when: 'on_success'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      variables:
+        DOCKER_HOST: 'ssh://git@dockman112.k1net.de:22005'
+        EXTERNAL_PORT: '3032'
+      when: 'on_success'
+
+security:sbom:docker-pipline-builder:
+  extends: '.security:sbom:docker-pipline-builder'
+  image: 'docker:29.10.1'
+  needs: [ 'deploy:docker' ]
+  environment:
+    name: '$CI_COMMIT_REF_SLUG'
+    action: 'access'
+    url: '${SITE_URL}'
+  variables:
+    EXTERNAL_PORT: '3032'
+
+security:sbom:docker:
+  extends: '.security:sbom:docker'
+  needs: [ 'security:sbom:docker-pipline-builder' ]
+  trigger:
+    strategy: 'depend'
+    include:
+      - artifact: 'docker-sbom-pipeline.gitlab-ci.yml'
+        job: 'security:sbom:docker-pipline-builder'

@@ -1,23 +1,38 @@
 services:
-  web:
-    container_name: crew-republic-web
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: runner
-      args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://crewrepublic.de}
-        NEXT_PUBLIC_ENABLE_ETRACKER: ${NEXT_PUBLIC_ENABLE_ETRACKER:-false}
-        NEXT_PUBLIC_ETRACKER_CODE: ${NEXT_PUBLIC_ETRACKER_CODE:-1BEBdV}
-    ports:
-      - "${PORT:-3000}:3000"
+  app:
+    image: '${CI_REGISTRY_IMAGE:?}/app:${CI_COMMIT_TAG:-${CI_COMMIT_REF_SLUG:?}}'
+    read_only: true
+    working_dir: /var/www/html
+    storage_opt:
+      size: '1G'
+    volumes:
+      - type: tmpfs
+        target: /run
+      - type: tmpfs
+        target: /tmp
+      # Runtime cache for the Next.js image optimizer and fetch cache
+      - type: tmpfs
+        target: /var/www/html/.next/cache
     environment:
-      - NODE_ENV=production
-      - PORT=3000
-      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://crewrepublic.de}
-      - NEXT_PUBLIC_ENABLE_ETRACKER=${NEXT_PUBLIC_ENABLE_ETRACKER:-false}
-      - NEXT_PUBLIC_ETRACKER_CODE=${NEXT_PUBLIC_ETRACKER_CODE:-1BEBdV}
-      - SITE_PASSWORD=${SITE_PASSWORD:-}
-      - SITE_PASSWORD_SECRET=${SITE_PASSWORD_SECRET:-}
-    restart: unless-stopped
-
+      NODE_ENV: production
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+      NEXT_TELEMETRY_DISABLED: 1
+      # NEXT_PUBLIC_* values are inlined into the client bundle at build time;
+      # they are repeated here for server-side rendering at runtime.
+      NEXT_PUBLIC_SITE_URL: '${NEXT_PUBLIC_SITE_URL:-https://www.crewrepublic.de}'
+      # Optional server-side password protection (staging/pre-launch)
+      SITE_PASSWORD:
+      SITE_PASSWORD_SECRET:
+    restart: 'unless-stopped'
+    healthcheck:
+      test: [ 'CMD-SHELL', "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"" ]
+      start_period: 30s
+      start_interval: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: '512M'
+    ports:
+      - "${EXTERNAL_PORT}:3000"
